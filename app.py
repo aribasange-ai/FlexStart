@@ -343,6 +343,12 @@ def register():
         conn.commit()
         close_db(conn, cursor)
 
+        try:
+            from documents.generate_db_records import generate_db_records_doc
+            generate_db_records_doc()
+        except Exception:
+            pass
+
         flash('Registration successful! Please login with your new account credentials.', 'success')
         return redirect(url_for('login'))
 
