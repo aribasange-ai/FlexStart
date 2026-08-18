@@ -1,0 +1,107 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Admin Profile - ServiceHub CRM{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm rounded-4 p-4 p-md-5" style="background-color: #172033; border: 1px solid #263449;">
+      
+      <!-- Admin Avatar & Profile Header -->
+      <div class="d-flex align-items-center gap-3 mb-4 pb-4" style="border-bottom: 1px solid #263449;">
+        <div class="position-relative">
+          {% if user.profile_image %}
+            <img src="{{ url_for('static', filename='uploads/' + user.profile_image) }}" id="admin-avatar-preview" class="rounded-circle shadow-sm" style="width: 80px; height: 80px; object-fit: cover; border: 3px solid #93C5FD;" alt="Admin Profile Picture">
+          {% else %}
+            <div id="admin-avatar-preview" class="rounded-circle d-flex align-items-center justify-content-center fw-bold fs-3 shadow-sm" style="width: 80px; height: 80px; background-color: #111827; color: #93C5FD; border: 3px solid #93C5FD;">
+              A
+            </div>
+          {% endif %}
+        </div>
+        <div>
+          <h4 class="fw-bold mb-0" style="color: #F8FAFC;">{{ user.name }}</h4>
+          <span class="badge" style="background-color: #111827; color: #93C5FD; border: 1px solid #263449;">System Administrator</span>
+          <div class="small mt-1" style="color: #94A3B8;">{{ user.email }}</div>
+        </div>
+      </div>
+
+      <form action="{{ url_for('admin_profile') }}" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        
+        <!-- Profile Picture Upload Section -->
+        <div class="d-flex align-items-center justify-content-between mb-4 pb-3" style="border-bottom: 1px solid #263449;">
+          <div>
+            <h5 class="fw-bold mb-1" style="color: #F8FAFC;"><i class="bi bi-camera-fill me-2" style="color: #93C5FD;"></i>Profile Picture</h5>
+            <div class="small" style="color: #94A3B8;">Upload or update your Admin profile photo (JPG, PNG, WEBP).</div>
+          </div>
+          {% if user.profile_image %}
+            <button type="submit" name="action" value="remove_photo" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-1">
+              <i class="bi bi-trash-fill me-1"></i> Remove Photo
+            </button>
+          {% endif %}
+        </div>
+
+        <div class="mb-4">
+          <label for="profile_image" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Upload New Photo</label>
+          <input type="file" name="profile_image" id="profile_image" class="form-control rounded-3 py-2 small" accept="image/*" onchange="previewAdminImage(this)" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+          <div class="form-text small" style="color: #94A3B8;">Max file size 5MB. Only image formats JPG, JPEG, PNG, and WEBP allowed.</div>
+        </div>
+
+        <h5 class="fw-bold mb-3 pt-3" style="color: #F8FAFC; border-top: 1px solid #263449;">Administrator Account Details</h5>
+        
+        <div class="mb-3">
+          <label for="name" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Full Name</label>
+          <input type="text" name="name" id="name" class="form-control rounded-3 py-2" value="{{ user.name }}" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold small mb-1" style="color: #94A3B8;">Email Address</label>
+          <input type="email" class="form-control rounded-3 py-2" value="{{ user.email }}" disabled style="background-color: #0B1220; border: 1px solid #263449; color: #94A3B8;">
+        </div>
+
+        <div class="mb-4">
+          <label for="phone" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Phone Number</label>
+          <input type="tel" name="phone" id="phone" class="form-control rounded-3 py-2" value="{{ user.phone }}" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+        </div>
+
+        <h5 class="fw-bold mb-3 pt-3" style="color: #F8FAFC; border-top: 1px solid #263449;">Change Admin Password</h5>
+
+        <div class="mb-3">
+          <label for="new_password" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">New Password</label>
+          <input type="password" name="new_password" id="new_password" class="form-control rounded-3 py-2" placeholder="Leave blank to keep current password" minlength="6" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+          <button type="submit" class="btn rounded-3 px-4 py-2 fw-semibold" style="background-color: #93C5FD; color: #0B1220; border: none;">
+            <i class="bi bi-check-circle-fill me-1"></i> Save Profile & Picture
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function previewAdminImage(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const container = document.getElementById('admin-avatar-preview');
+      if (container.tagName.toLowerCase() === 'img') {
+        container.src = e.target.result;
+      } else {
+        const newImg = document.createElement('img');
+        newImg.id = 'admin-avatar-preview';
+        newImg.src = e.target.result;
+        newImg.className = 'rounded-circle shadow-sm';
+        newImg.style.width = '80px';
+        newImg.style.height = '80px';
+        newImg.style.objectFit = 'cover';
+        newImg.style.border = '3px solid #93C5FD';
+        container.parentNode.replaceChild(newImg, container);
+      }
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+{% endblock %}

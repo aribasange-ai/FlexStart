@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Admin Login - ServiceHub CRM</title>
+  <meta name="description" content="Admin Panel Login for ServiceHub CRM.">
+
+  <!-- Favicons -->
+  <link href="{{ url_for('static', filename='img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/aos/aos.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+</head>
+
+<body class="auth-page" style="background-color: #0B1220; color: #F8FAFC; min-height: 100vh; display: flex; flex-direction: column;">
+
+  <!-- Header -->
+  <header id="header" class="header d-flex align-items-center fixed-top shadow-sm" style="background-color: #111827; border-bottom: 1px solid #263449;">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{{ url_for('index') }}" class="logo d-flex align-items-center me-auto me-lg-4 text-decoration-none">
+        <div class="logo-icon-wrap me-2 d-flex align-items-center justify-content-center rounded-3" style="background: linear-gradient(135deg, #93C5FD, #60A5FA);">
+          <i class="bi bi-headset text-dark fs-5"></i>
+        </div>
+        <div class="d-flex flex-column">
+          <span class="sitename fw-bold" style="color: #F8FAFC; font-size: 20px; line-height: 1.1; font-family: 'Poppins', sans-serif;">ServiceHub <span style="color: #93C5FD;">CRM</span></span>
+          <small style="color: #94A3B8; font-size: 11px; font-weight: 500;">Administrator Portal</small>
+        </div>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}#hero" class="fw-semibold">Home</a></li>
+          <li><a href="{{ url_for('index') }}#about" class="fw-semibold">About Us</a></li>
+          <li><a href="{{ url_for('services') }}" class="fw-semibold">Services</a></li>
+          <li><a href="{{ url_for('index') }}#contact" class="fw-semibold">Contact Us</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2 ms-lg-3 ms-auto me-3 me-xl-0">
+        <a href="{{ url_for('login') }}" class="btn btn-nav-login d-inline-flex align-items-center gap-1">
+          <i class="bi bi-person-circle"></i> User Login
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main flex-grow-1 d-flex align-items-center py-5" style="margin-top: 80px; background-color: #0B1220;">
+    <div class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-11">
+          <div class="auth-card-wrapper" data-aos="fade-up">
+            <div class="row g-0">
+
+              <!-- Left Side Illustration -->
+              <div class="col-lg-6 d-none d-lg-flex auth-illustration-side" style="background-color: #111827; border-right: 1px solid #263449;">
+                <div class="text-center mb-4">
+                  <h3 class="fw-bold mb-2" style="color: #F8FAFC; font-family: 'Poppins', sans-serif;">Administrator Portal</h3>
+                  <p class="small px-3" style="color: #94A3B8;">Manage complaints, track user requests, and update system parameters efficiently.</p>
+                </div>
+                <img src="{{ url_for('static', filename='img/auth-illustration.png') }}" alt="ServiceHub Admin Portal" class="img-fluid rounded-4 my-2">
+                <div class="d-flex align-items-center gap-2 mt-4 fw-semibold small" style="color: #93C5FD;">
+                  <i class="bi bi-shield-lock-fill fs-5"></i> Authorized Personnel Only
+                </div>
+              </div>
+
+              <!-- Right Side Form Area -->
+              <div class="col-lg-6 auth-form-side d-flex flex-column justify-content-center" style="background-color: #172033;">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                      <div class="alert alert-{{ category }} alert-dismissible fade show rounded-3 mb-3" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                      </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <!-- ADMIN LOGIN FORM -->
+                <div class="auth-form-container active-form">
+                  <div class="mb-4">
+                    <h2 class="fw-bold mb-1" style="color: #F8FAFC; font-family: 'Poppins', sans-serif;">Admin Login</h2>
+                    <p class="small" style="color: #94A3B8;">Enter your admin credentials to access the dashboard.</p>
+                  </div>
+
+                  <form action="{{ url_for('admin_login') }}" method="POST" class="needs-validation" novalidate>
+                    
+                    <!-- Username or Email -->
+                    <div class="mb-3">
+                      <label for="admin-username" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Username / Email</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-person-badge input-icon-left" style="color: #93C5FD;"></i>
+                        <input type="text" name="username" class="form-control" id="admin-username" placeholder="admin" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC; padding-left: 42px;">
+                      </div>
+                      <div class="invalid-feedback small">Please enter your admin username or email.</div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                      <label for="admin-password" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Password</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-lock input-icon-left" style="color: #93C5FD;"></i>
+                        <input type="password" name="password" class="form-control" id="admin-password" placeholder="Enter admin password" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC; padding-left: 42px;">
+                      </div>
+                      <div class="invalid-feedback small">Please enter your password.</div>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn btn-auth-submit w-100 d-flex align-items-center justify-content-center gap-2 mb-3 mt-4" style="background-color: #93C5FD; color: #0B1220; border: none; font-weight: 700;">
+                      <i class="bi bi-shield-lock"></i> Login to Admin Panel
+                    </button>
+
+                    <div class="text-center mt-3">
+                      <span class="small" style="color: #94A3B8;">Not an Admin?</span>
+                      <a href="{{ url_for('login') }}" class="fw-bold text-decoration-none ms-1 small" style="color: #93C5FD;">User Login</a>
+                    </div>
+                  </form>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer mt-auto" style="background-color: #111827; border-top: 1px solid #263449; color: #F8FAFC;">
+    <div class="container copyright text-center py-3">
+      <p>© <span>2026</span> <strong class="px-1 sitename" style="color: #F8FAFC;">ServiceHub CRM</strong>. <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <!-- Vendor JS Files -->
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/aos/aos.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>

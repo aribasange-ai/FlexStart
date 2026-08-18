@@ -1,0 +1,192 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Manage Complaints - ServiceHub CRM{% endblock %}
+{% block page_heading %}Manage & Update Complaints{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm rounded-4 p-4" style="background-color: #172033; border: 1px solid #263449;">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+      <h4 class="fw-bold mb-1" style="color: #F8FAFC;">All Complaint Tickets</h4>
+      <p class="small mb-0" style="color: #94A3B8;">Filter, inspect, and update complaint status (Pending, In Progress, Resolved).</p>
+    </div>
+  </div>
+
+  {% if complaints %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0" style="background-color: #172033; color: #F8FAFC;">
+        <thead style="background-color: #111827; color: #94A3B8; border-bottom: 1px solid #263449;">
+          <tr>
+            <th style="color: #94A3B8;">Ticket #</th>
+            <th style="color: #94A3B8;">Customer</th>
+            <th style="color: #94A3B8;">Service/Platform</th>
+            <th style="color: #94A3B8;">Issue Category</th>
+            <th style="color: #94A3B8;">Subject</th>
+            <th style="color: #94A3B8;">Priority</th>
+            <th style="color: #94A3B8;">Status</th>
+            <th style="color: #94A3B8;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in complaints %}
+            <tr style="border-bottom: 1px solid #263449;">
+              <td class="fw-bold" style="color: #93C5FD;">{{ item.ticket_number }}</td>
+              <td class="fw-semibold" style="color: #F8FAFC;">{{ item.user_name }}<br><small class="fw-normal" style="color: #94A3B8;">{{ item.user_email }}</small></td>
+              <td>
+                {% if item.company == 'Maison Fleur' %}
+                  <span class="badge px-2 py-1" style="background-color: #111827; color: #60A5FA; border: 1px solid #263449;">Maison Fleur</span>
+                {% else %}
+                  <span class="badge px-2 py-1" style="background-color: #111827; color: #93C5FD; border: 1px solid #263449;">LearnSphere</span>
+                {% endif %}
+              </td>
+              <td><span class="badge px-2 py-1" style="background-color: #111827; color: #94A3B8; border: 1px solid #263449;">{{ item.category_name }}</span></td>
+              <td style="max-width: 200px; color: #F8FAFC;" class="text-truncate">{{ item.subject }}</td>
+              <td>
+                {% if item.priority == 'High' %}
+                  <span class="badge bg-danger">High</span>
+                {% elif item.priority == 'Medium' %}
+                  <span class="badge bg-warning text-dark">Medium</span>
+                {% else %}
+                  <span class="badge bg-secondary">Low</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if item.status == 'Pending' %}
+                  <span class="badge-status-pill status-pending">Pending</span>
+                {% elif item.status == 'In Progress' %}
+                  <span class="badge-status-pill status-in-progress">In Progress</span>
+                {% elif item.status == 'Resolved' %}
+                  <span class="badge-status-pill status-resolved">Resolved</span>
+                {% elif item.status == 'Rejected' %}
+                  <span class="badge-status-pill status-rejected">Rejected</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="d-inline-flex align-items-center gap-2">
+                  <!-- Resolve Issue Button -->
+                  <button class="btn btn-outline-primary btn-sm rounded-3 d-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#changeStatusModal{{ item.id }}" style="color: #93C5FD; border-color: #263449;">
+                    <i class="bi bi-pencil-square"></i> Resolve Issue
+                  </button>
+
+                  <!-- Direct Resolve Button -->
+                  {% if item.status != 'Resolved' %}
+                    <button class="btn btn-sm rounded-3 d-inline-flex align-items-center gap-1 fw-semibold" data-bs-toggle="modal" data-bs-target="#resolveConfirmModal{{ item.id }}" style="background-color: #34D399; color: #0B1220; border: none;">
+                      <i class="bi bi-check-circle-fill"></i> Quick Resolve
+                    </button>
+                  {% else %}
+                    <button class="btn btn-sm rounded-3 d-inline-flex align-items-center gap-1" disabled style="background-color: #111827; color: #34D399; border: 1px solid #263449;">
+                      <i class="bi bi-check-all"></i> Resolved
+                    </button>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+
+            <!-- Resolve Issue Modal -->
+            <div class="modal fade" id="changeStatusModal{{ item.id }}" tabindex="-1">
+              <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content rounded-4 shadow" style="background-color: #172033; border: 1px solid #263449; color: #F8FAFC;">
+                  <form action="{{ url_for('admin_update_status') }}" method="POST">
+                    <input type="hidden" name="complaint_id" value="{{ item.id }}">
+
+                    <div class="modal-header" style="border-bottom: 1px solid #263449;">
+                      <h5 class="modal-title fw-bold" style="color: #F8FAFC;">Resolve Issue - Complaint #{{ item.ticket_number }}</h5>
+                      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body p-4">
+                      <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                          <span class="small" style="color: #94A3B8;">Customer Name:</span>
+                          <div class="fw-bold" style="color: #F8FAFC;">{{ item.user_name }} ({{ item.user_phone }})</div>
+                        </div>
+                        <div class="col-md-4">
+                          <span class="small" style="color: #94A3B8;">Service / Platform:</span>
+                          <div class="fw-bold" style="color: #F8FAFC;">{{ item.company or 'LearnSphere' }}</div>
+                        </div>
+                        <div class="col-md-4">
+                          <span class="small" style="color: #94A3B8;">Issue Category:</span>
+                          <div class="fw-bold" style="color: #F8FAFC;">{{ item.category_name }}</div>
+                        </div>
+                      </div>
+
+                      <div class="mb-3">
+                        <span class="small" style="color: #94A3B8;">Subject:</span>
+                        <div class="fw-bold fs-6" style="color: #F8FAFC;">{{ item.subject }}</div>
+                      </div>
+
+                      <div class="mb-4">
+                        <span class="small" style="color: #94A3B8;">Complaint Description:</span>
+                        <div class="p-3 rounded-3 mt-1" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC; white-space: pre-wrap;">{{ item.description }}</div>
+                      </div>
+
+                      <hr style="border-color: #263449;">
+
+                      <div class="mb-3">
+                        <label for="status_{{ item.id }}" class="form-label fw-bold" style="color: #F8FAFC;">Complaint Status <span class="text-danger">*</span></label>
+                        <select name="status" id="status_{{ item.id }}" class="form-select rounded-3 py-2" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+                          <option value="Pending" {% if item.status == 'Pending' %}selected{% endif %}>Pending</option>
+                          <option value="In Progress" {% if item.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                          <option value="Resolved" {% if item.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                          <option value="Rejected" {% if item.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                        </select>
+                      </div>
+
+                      <div class="mb-3">
+                        <label for="remarks_{{ item.id }}" class="form-label fw-bold" style="color: #F8FAFC;">Resolve Issue</label>
+                        <textarea name="remarks" id="remarks_{{ item.id }}" rows="3" class="form-control rounded-3" placeholder="Enter resolution details, updates, or notes on how the complaint was resolved..." style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;"></textarea>
+                      </div>
+                    </div>
+
+                    <div class="modal-footer d-flex justify-content-end gap-2" style="border-top: 1px solid #263449;">
+                      <button type="button" class="btn rounded-3" data-bs-dismiss="modal" style="background-color: #111827; border: 1px solid #263449; color: #94A3B8;">Cancel</button>
+                      <button type="submit" class="btn rounded-3 px-4 fw-semibold" style="background-color: #93C5FD; color: #0B1220; border: none;">
+                        <i class="bi bi-save-fill"></i> Save Resolution
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resolve Confirmation Modal -->
+            <div class="modal fade" id="resolveConfirmModal{{ item.id }}" tabindex="-1">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 shadow" style="background-color: #172033; border: 1px solid #263449; color: #F8FAFC;">
+                  <form action="{{ url_for('admin_update_status') }}" method="POST">
+                    <input type="hidden" name="complaint_id" value="{{ item.id }}">
+                    <input type="hidden" name="status" value="Resolved">
+                    <input type="hidden" name="remarks" value="Resolved directly by Administrator.">
+
+                    <div class="modal-header" style="border-bottom: 1px solid #263449; background-color: #111827;">
+                      <h5 class="modal-title fw-bold" style="color: #34D399;">
+                        <i class="bi bi-check-circle-fill me-2"></i> Resolve Complaint #{{ item.ticket_number }}
+                      </h5>
+                      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body p-4 text-center">
+                      <i class="bi bi-question-circle" style="font-size: 3rem; color: #34D399;"></i>
+                      <h6 class="fw-bold mt-3 fs-5" style="color: #F8FAFC;">Resolve Complaint #{{ item.ticket_number }}?</h6>
+                      <p class="small mb-0" style="color: #94A3B8;">This complaint will be marked as <strong>Resolved</strong> in MySQL and updated live across reports and user tracking.</p>
+                    </div>
+
+                    <div class="modal-footer justify-content-center gap-3" style="border-top: 1px solid #263449;">
+                      <button type="button" class="btn rounded-3 px-4" data-bs-dismiss="modal" style="background-color: #111827; border: 1px solid #263449; color: #94A3B8;">Cancel</button>
+                      <button type="submit" class="btn rounded-3 px-4 fw-semibold" style="background-color: #34D399; color: #0B1220; border: none;">
+                        <i class="bi bi-check-lg me-1"></i> Confirm Resolve
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-center py-5" style="color: #94A3B8;">No complaints registered in the system.</p>
+  {% endif %}
+</div>
+{% endblock %}

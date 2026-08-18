@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Register - ServiceHub CRM</title>
+
+  <!-- Favicons -->
+  <link href="{{ url_for('static', filename='img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+
+  <style>
+    .auth-page-wrapper {
+      min-height: 100vh;
+      background-color: #0B1220;
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-card {
+      border: 1px solid #263449;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      background-color: #172033;
+      transition: all 0.3s ease;
+    }
+
+    .auth-illustration-section {
+      background-color: #111827;
+      border-right: 1px solid #263449;
+      color: #F8FAFC;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .auth-illustration-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(147, 197, 253, 0.15);
+      filter: blur(40px);
+    }
+
+    .auth-form-section {
+      padding: 48px;
+      background-color: #172033;
+    }
+
+    @media (max-width: 767px) {
+      .auth-form-section {
+        padding: 28px;
+      }
+      .auth-illustration-section {
+        padding: 32px 28px;
+      }
+    }
+
+    .form-control-icon-group {
+      position: relative;
+    }
+
+    .form-control-icon-group .form-control {
+      padding-left: 44px;
+      padding-right: 44px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid #263449;
+      background-color: #111827;
+      color: #F8FAFC;
+      font-size: 14px;
+    }
+
+    .form-control-icon-group .form-control:focus {
+      border-color: #93C5FD;
+      box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.15);
+    }
+
+    .input-icon-left {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94A3B8;
+      font-size: 18px;
+      z-index: 4;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #94A3B8;
+      cursor: pointer;
+      font-size: 18px;
+      z-index: 4;
+      padding: 4px;
+    }
+
+    .password-toggle-btn:hover {
+      color: #93C5FD;
+    }
+
+    .btn-auth-submit {
+      background-color: #93C5FD;
+      color: #0B1220;
+      height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-auth-submit:hover {
+      background-color: #60A5FA;
+      color: #0B1220;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(147, 197, 253, 0.3);
+    }
+
+    .auth-form-container {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .hidden-form {
+      display: none;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    .active-form {
+      display: block;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .badge-support {
+      background-color: #111827;
+      color: #93C5FD;
+      border: 1px solid #263449;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+
+<body class="auth-page-wrapper">
+
+  <!-- Header Navigation -->
+  <header id="header" class="header d-flex align-items-center shadow-sm py-3" style="background-color: #111827; border-bottom: 1px solid #263449;">
+    <div class="container-fluid container-xl d-flex align-items-center justify-content-between">
+      <a href="{{ url_for('index') }}" class="logo d-flex align-items-center text-decoration-none">
+        <div class="logo-icon-wrap me-2 d-flex align-items-center justify-content-center rounded-3" style="width: 40px; height: 40px; background: linear-gradient(135deg, #93C5FD, #60A5FA);">
+          <i class="bi bi-headset text-dark fs-5"></i>
+        </div>
+        <div class="d-flex flex-column">
+          <span class="sitename fw-bold" style="color: #F8FAFC; font-size: 20px; line-height: 1.1; font-family: 'Poppins', sans-serif;">ServiceHub <span style="color: #93C5FD;">CRM</span></span>
+          <small style="color: #94A3B8; font-size: 11px; font-weight: 500;">Customer Complaint Management System</small>
+        </div>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}#hero" class="fw-semibold">Home</a></li>
+          <li><a href="{{ url_for('index') }}#about" class="fw-semibold">About Us</a></li>
+          <li><a href="{{ url_for('services') }}" class="fw-semibold">Services</a></li>
+          <li><a href="{{ url_for('index') }}#features" class="fw-semibold">Features</a></li>
+          <li><a href="{{ url_for('index') }}#contact" class="fw-semibold">Contact Us</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2 ms-lg-3 ms-auto me-3 me-xl-0">
+        <a href="{{ url_for('login') }}" class="btn btn-nav-login d-inline-flex align-items-center gap-1">
+          <i class="bi bi-person-circle"></i> Login
+        </a>
+        <a href="{{ url_for('register') }}" class="btn btn-nav-register d-inline-flex align-items-center gap-1">
+          <i class="bi bi-person-plus-fill"></i> Register
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Auth Main Container -->
+  <main class="flex-grow-1 d-flex align-items-center justify-content-center py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-11">
+          
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <div class="card auth-card">
+            <div class="row g-0">
+
+              <!-- Left Side: Vector Illustration & Branding -->
+              <div class="col-lg-6 auth-illustration-section d-none d-lg-flex">
+                <div>
+                  <div class="badge-support mb-3">
+                    <i class="bi bi-shield-check"></i> 24/7 Customer Support Portal
+                  </div>
+                  <h2 class="fw-bold display-6 mb-3" style="font-family: 'Poppins', sans-serif; color: #F8FAFC;">Fast & Reliable Issue Resolution</h2>
+                  <p style="font-size: 15px; line-height: 1.6; color: #94A3B8;">
+                    Join thousands of customers who rely on ServiceHub CRM for real-time complaint submission and tracking.
+                  </p>
+                </div>
+
+                <div class="text-center my-4">
+                  <img src="{{ url_for('static', filename='img/auth-illustration.png') }}" alt="Customer Support Illustration" class="img-fluid" style="max-height: 280px; object-fit: contain;">
+                </div>
+
+                <div class="pt-3 border-top" style="border-color: #263449 !important;">
+                  <div class="d-flex align-items-center justify-content-between small" style="color: #94A3B8;">
+                    <span><i class="bi bi-check-circle-fill me-1" style="color: #93C5FD;"></i> Real-time Tracking</span>
+                    <span><i class="bi bi-check-circle-fill me-1" style="color: #93C5FD;"></i> Encrypted Data</span>
+                    <span><i class="bi bi-check-circle-fill me-1" style="color: #93C5FD;"></i> 98% Resolution</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Side: Auth Form Container -->
+              <div class="col-lg-6 auth-form-section">
+                
+                <!-- LOGIN FORM -->
+                <div id="login-form-container" class="auth-form-container hidden-form">
+                  <div class="mb-4">
+                    <h2 class="fw-bold mb-1" style="color: #F8FAFC; font-family: 'Poppins', sans-serif;">Sign In to Your Account</h2>
+                    <p class="small" style="color: #94A3B8;">Enter your credentials to manage your complaints.</p>
+                  </div>
+
+                  <form id="login-form" action="{{ url_for('login') }}" method="POST" class="needs-validation" novalidate onsubmit="return validateLogin(event)">
+                    
+                    <div class="mb-3">
+                      <label for="login-email" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Email Address</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-envelope input-icon-left"></i>
+                        <input type="email" name="email" class="form-control" id="login-email" placeholder="name@example.com" required>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="login-password" class="form-label fw-semibold small mb-0" style="color: #F8FAFC;">Password</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-lock input-icon-left"></i>
+                        <input type="password" name="password" class="form-control" id="login-password" placeholder="Enter your password" required minlength="6">
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('login-password', this)">
+                          <i class="bi bi-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-auth-submit w-100 d-flex align-items-center justify-content-center gap-2 mb-3">
+                      <i class="bi bi-box-arrow-in-right"></i> Login
+                    </button>
+
+                    <div class="text-center mt-3">
+                      <span class="small" style="color: #94A3B8;">Don't have an account?</span>
+                      <a href="javascript:void(0)" onclick="showRegisterForm()" class="fw-bold text-decoration-none ms-1 small" style="color: #93C5FD;">Register</a>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- REGISTRATION FORM -->
+                <div id="register-form-container" class="auth-form-container active-form">
+                  <div class="mb-4">
+                    <h2 class="fw-bold mb-1" style="color: #F8FAFC; font-family: 'Poppins', sans-serif;">Create an Account</h2>
+                    <p class="small" style="color: #94A3B8;">Register to easily raise and track complaints.</p>
+                  </div>
+
+                  <form id="register-form" action="{{ url_for('register') }}" method="POST" class="needs-validation" novalidate onsubmit="return validateRegister(event)">
+                    
+                    <div class="mb-3">
+                      <label for="reg-name" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Full Name</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-person input-icon-left"></i>
+                        <input type="text" name="name" class="form-control" id="reg-name" placeholder="John Doe" required minlength="2">
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="reg-email" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Email Address</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-envelope input-icon-left"></i>
+                        <input type="email" name="email" class="form-control" id="reg-email" placeholder="name@example.com" required>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="reg-phone" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Phone Number</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-telephone input-icon-left"></i>
+                        <input type="tel" name="phone" class="form-control" id="reg-phone" placeholder="+1 (555) 000-0000" required>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="reg-password" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Password</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-lock input-icon-left"></i>
+                        <input type="password" name="password" class="form-control" id="reg-password" placeholder="Create a password" required minlength="6">
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-password', this)">
+                          <i class="bi bi-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="mb-4">
+                      <label for="reg-confirm-password" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Confirm Password</label>
+                      <div class="form-control-icon-group">
+                        <i class="bi bi-lock-fill input-icon-left"></i>
+                        <input type="password" class="form-control" id="reg-confirm-password" placeholder="Confirm your password" required>
+                        <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('reg-confirm-password', this)">
+                          <i class="bi bi-eye"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-auth-submit w-100 d-flex align-items-center justify-content-center gap-2 mb-3">
+                      <i class="bi bi-person-plus-fill"></i> Register
+                    </button>
+
+                    <div class="text-center mt-3">
+                      <span class="small" style="color: #94A3B8;">Already have an account?</span>
+                      <a href="javascript:void(0)" onclick="showLoginForm()" class="fw-bold text-decoration-none ms-1 small" style="color: #93C5FD;">Login</a>
+                    </div>
+                  </form>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script>
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'bi bi-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'bi bi-eye';
+      }
+    }
+
+    function showLoginForm() {
+      const loginContainer = document.getElementById('login-form-container');
+      const registerContainer = document.getElementById('register-form-container');
+
+      registerContainer.classList.remove('active-form');
+      registerContainer.classList.add('hidden-form');
+      
+      setTimeout(() => {
+        loginContainer.classList.remove('hidden-form');
+        loginContainer.classList.add('active-form');
+      }, 50);
+
+      window.location.hash = 'login';
+    }
+
+    function showRegisterForm() {
+      const loginContainer = document.getElementById('login-form-container');
+      const registerContainer = document.getElementById('register-form-container');
+
+      loginContainer.classList.remove('active-form');
+      loginContainer.classList.add('hidden-form');
+      
+      setTimeout(() => {
+        registerContainer.classList.remove('hidden-form');
+        registerContainer.classList.add('active-form');
+      }, 50);
+
+      window.location.hash = 'register';
+    }
+
+    function validateLogin(event) {
+      const form = document.getElementById('login-form');
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+        form.classList.add('was-validated');
+        return false;
+      }
+      form.classList.add('was-validated');
+      return true;
+    }
+
+    function validateRegister(event) {
+      const form = document.getElementById('register-form');
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+      const confirmInput = document.getElementById('reg-confirm-password');
+
+      let isValid = form.checkValidity();
+
+      if (password !== confirmPassword) {
+        confirmInput.setCustomValidity('Passwords do not match');
+        isValid = false;
+      } else {
+        confirmInput.setCustomValidity('');
+      }
+
+      if (!isValid) {
+        event.preventDefault();
+        event.stopPropagation();
+        form.classList.add('was-validated');
+        return false;
+      }
+
+      form.classList.add('was-validated');
+      return true;
+    }
+  </script>
+</body>
+
+</html>

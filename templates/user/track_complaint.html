@@ -1,0 +1,165 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Track Complaint - ServiceHub CRM{% endblock %}
+{% block page_heading %}Track Complaints{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h4 class="fw-bold mb-1" style="color: #F8FAFC;">Live Complaint Tracking</h4>
+  <p class="small mb-0" style="color: #94A3B8;">Real-time status updates and resolution progress for all your submitted complaint tickets.</p>
+</div>
+
+{% if complaints %}
+  <div class="row g-4">
+    {% for item in complaints %}
+      <div class="col-12">
+        <div class="card shadow-sm rounded-4 overflow-hidden" style="background-color: #172033; border: 1px solid #263449;">
+          
+          <!-- Card Header Banner with Prominent Status -->
+          <div class="p-3 p-md-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3" style="background-color: #111827; border-bottom: 1px solid #263449;">
+            <div class="d-flex align-items-center gap-3">
+              <div class="rounded-3 p-2 text-center" style="background-color: #172033; border: 1px solid #263449; min-width: 50px;">
+                <i class="bi bi-ticket-perforated fs-4" style="color: #93C5FD;"></i>
+              </div>
+              <div>
+                <span class="text-uppercase fw-bold small" style="color: #94A3B8; letter-spacing: 0.5px;">Ticket Number</span>
+                <h4 class="fw-extrabold mb-0" style="color: #93C5FD;">#{{ item.ticket_number }}</h4>
+              </div>
+            </div>
+
+            <!-- PROMINENT HIGHLY VISIBLE STATUS BADGE -->
+            <div class="d-flex align-items-center">
+              {% if item.status == 'Pending' %}
+                <div class="px-4 py-2 rounded-3 fw-bold fs-6 d-inline-flex align-items-center gap-2 shadow-sm" style="background-color: rgba(147, 197, 253, 0.15); color: #93C5FD; border: 1.5px solid #93C5FD; letter-spacing: 0.5px;">
+                  <i class="bi bi-clock-history fs-5"></i> STATUS: PENDING
+                </div>
+              {% elif item.status == 'In Progress' %}
+                <div class="px-4 py-2 rounded-3 fw-bold fs-6 d-inline-flex align-items-center gap-2 shadow-sm" style="background-color: rgba(96, 165, 250, 0.2); color: #60A5FA; border: 1.5px solid #60A5FA; letter-spacing: 0.5px;">
+                  <i class="bi bi-arrow-repeat fs-5"></i> STATUS: IN PROGRESS
+                </div>
+              {% elif item.status == 'Resolved' %}
+                <div class="px-4 py-2 rounded-3 fw-bold fs-6 d-inline-flex align-items-center gap-2 shadow-sm" style="background-color: rgba(52, 211, 153, 0.2); color: #34D399; border: 1.5px solid #34D399; letter-spacing: 0.5px;">
+                  <i class="bi bi-check-circle-fill fs-5"></i> STATUS: RESOLVED
+                </div>
+              {% elif item.status == 'Rejected' %}
+                <div class="px-4 py-2 rounded-3 fw-bold fs-6 d-inline-flex align-items-center gap-2 shadow-sm" style="background-color: rgba(248, 113, 113, 0.2); color: #F87171; border: 1.5px solid #F87171; letter-spacing: 0.5px;">
+                  <i class="bi bi-x-circle-fill fs-5"></i> STATUS: REJECTED
+                </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Card Body Grid -->
+          <div class="card-body p-4">
+            <div class="row g-3 mb-4">
+              <div class="col-md-3 col-6">
+                <span class="small d-block" style="color: #94A3B8;">Company / Service</span>
+                <div class="fw-semibold mt-1" style="color: #F8FAFC;">
+                  {% if item.company == 'Maison Fleur' %}
+                    <span class="badge px-2 py-1" style="background-color: #111827; color: #60A5FA; border: 1px solid #263449;">Maison Fleur</span>
+                  {% else %}
+                    <span class="badge px-2 py-1" style="background-color: #111827; color: #93C5FD; border: 1px solid #263449;">LearnSphere</span>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="col-md-3 col-6">
+                <span class="small d-block" style="color: #94A3B8;">Issue Category</span>
+                <div class="fw-bold mt-1" style="color: #F8FAFC;">{{ item.category_name }}</div>
+              </div>
+
+              <div class="col-md-3 col-6">
+                <span class="small d-block" style="color: #94A3B8;">Date Submitted</span>
+                <div class="fw-semibold mt-1" style="color: #F8FAFC;">{{ item.created_at }}</div>
+              </div>
+
+              <div class="col-md-3 col-6">
+                <span class="small d-block" style="color: #94A3B8;">Priority Level</span>
+                <div class="fw-semibold mt-1">
+                  {% if item.priority == 'High' %}
+                    <span class="badge bg-danger">High</span>
+                  {% elif item.priority == 'Medium' %}
+                    <span class="badge bg-warning text-dark">Medium</span>
+                  {% else %}
+                    <span class="badge bg-secondary">Low</span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Subject & Description -->
+            <div class="mb-4 p-3 rounded-3" style="background-color: #111827; border: 1px solid #263449;">
+              <span class="small d-block mb-1" style="color: #93C5FD; font-weight: 600;">SUBJECT / SUMMARY</span>
+              <h6 class="fw-bold mb-2" style="color: #F8FAFC;">{{ item.subject }}</h6>
+              <span class="small d-block mb-1" style="color: #94A3B8;">DESCRIPTION</span>
+              <p class="mb-0 small" style="color: #F8FAFC; white-space: pre-wrap;">{{ item.description }}</p>
+            </div>
+
+            <!-- Response Section -->
+            <div class="mb-4 p-3 rounded-3" style="background-color: #111827; border: 1px solid #263449;">
+              <span class="small d-block mb-1" style="color: #94A3B8; font-weight: 600;">RESPONSE</span>
+              {% set ns = namespace(response=None) %}
+              {% if item.history %}
+                {% for hist in item.history %}
+                  {% if hist.remarks and hist.remarks.strip() and hist.remarks != 'Status updated by administrator.' %}
+                    {% set ns.response = hist.remarks %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+
+              {% if ns.response %}
+                <div class="p-3 rounded-3 mt-1" style="background-color: #172033; border: 1px solid #34D399; color: #F8FAFC; white-space: pre-wrap;"><strong style="color: #34D399;">Admin Response:</strong><br>{{ ns.response }}</div>
+              {% else %}
+                <div class="p-3 rounded-3 mt-1" style="background-color: #172033; border: 1px solid #263449; color: #94A3B8;">No response yet.</div>
+              {% endif %}
+            </div>
+
+            <!-- Resolution Details Section (If Resolved or History Notes Exist) -->
+            {% if item.status == 'Resolved' or item.history %}
+              <div class="p-3 p-md-4 rounded-3 mt-3" style="background-color: rgba(17, 24, 39, 0.9); border: 1px solid #263449;">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <i class="bi bi-shield-check fs-5" style="color: #34D399;"></i>
+                  <h6 class="fw-bold mb-0" style="color: #F8FAFC;">Resolution & Status History Timeline</h6>
+                </div>
+
+                {% if item.history %}
+                  <div class="ps-3 position-relative" style="border-left: 2px solid #263449;">
+                    {% for hist in item.history %}
+                      <div class="mb-3 position-relative">
+                        <div class="fw-bold small" style="color: #93C5FD;">
+                          {{ hist.status }} <span class="fw-normal ms-2" style="color: #94A3B8;">({{ hist.updated_at }})</span>
+                        </div>
+                        {% if hist.remarks %}
+                          <div class="p-2 rounded-2 mt-1 small" style="background-color: #172033; border: 1px solid #263449; color: #F8FAFC;">
+                            <strong style="color: #34D399;">Resolution Details:</strong> {{ hist.remarks }}
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <div class="p-2 rounded-2 small" style="background-color: #172033; border: 1px solid #263449; color: #34D399;">
+                    <strong>Resolution Status:</strong> Issue marked as Resolved by Support Administrator.
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card shadow-sm rounded-4 p-5 text-center" style="background-color: #172033; border: 1px solid #263449;">
+    <i class="bi bi-search fs-1" style="color: #94A3B8;"></i>
+    <h5 class="fw-bold mt-3" style="color: #F8FAFC;">No Complaints Found to Track</h5>
+    <p class="small" style="color: #94A3B8;">You have not submitted any complaint tickets yet.</p>
+    <div class="mt-2">
+      <a href="{{ url_for('user_submit_complaint') }}" class="btn rounded-3 px-4 py-2 fw-semibold" style="background-color: #93C5FD; color: #0B1220;">
+        Submit a Complaint
+      </a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

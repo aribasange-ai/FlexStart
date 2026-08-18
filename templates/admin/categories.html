@@ -1,0 +1,41 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Complaint Categories - ServiceHub CRM{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-12">
+    <div class="card shadow-sm rounded-4 p-4" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h5 class="fw-bold mb-1" style="color: #F8FAFC;">Complaint Categories</h5>
+          <p class="small mb-0" style="color: #94A3B8;">System complaint categories available across LearnSphere and Maison Fleur platforms.</p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" style="background-color: #172033; color: #F8FAFC;">
+          <thead style="background-color: #111827; color: #94A3B8; border-bottom: 1px solid #263449;">
+            <tr>
+              <th style="width: 10%; color: #94A3B8;"># ID</th>
+              <th style="width: 30%; color: #94A3B8;">Category Name</th>
+              <th style="width: 45%; color: #94A3B8;">Description</th>
+              <th style="width: 15%; color: #94A3B8;">Created Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cat in categories %}
+              <tr style="border-bottom: 1px solid #263449;">
+                <td class="fw-bold" style="color: #94A3B8;">#{{ cat.id }}</td>
+                <td class="fw-bold" style="color: #F8FAFC;">{{ cat.category_name }}</td>
+                <td class="small" style="color: #94A3B8;">{{ cat.description }}</td>
+                <td class="small" style="color: #94A3B8;">{{ cat.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

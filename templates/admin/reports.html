@@ -1,0 +1,151 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Reports & Analytics - ServiceHub CRM{% endblock %}
+{% block page_heading %}CRM Reports & Complaint Analytics{% endblock %}
+
+{% block content %}
+<!-- Top Action Bar & Summary Stats -->
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+  <div>
+    <h4 class="fw-bold mb-1" style="color: #F8FAFC;">Live CRM Analytics & Database Reports</h4>
+    <p class="small mb-0" style="color: #94A3B8;">Generated from real MySQL data for users, complaints, status updates, and platform performance.</p>
+  </div>
+  <a href="{{ url_for('admin_download_report') }}" class="btn rounded-3 d-inline-flex align-items-center gap-2 px-3 py-2 fw-semibold" style="background-color: #93C5FD; color: #0B1220; border: none;">
+    <i class="bi bi-file-earmark-arrow-down-fill"></i> Generate & Download Report
+  </a>
+</div>
+
+<!-- 4 Summary Metric Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-sm-6">
+    <div class="card p-3 rounded-4" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="small fw-semibold" style="color: #94A3B8;">Total Registered Users</div>
+      <div class="fs-3 fw-bold mt-1" style="color: #F8FAFC;">{{ total_users }}</div>
+      <div class="small" style="color: #94A3B8;">Active MySQL User Accounts</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="card p-3 rounded-4" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="small fw-semibold" style="color: #94A3B8;">Total Complaints</div>
+      <div class="fs-3 fw-bold mt-1" style="color: #93C5FD;">{{ total_complaints }}</div>
+      <div class="small" style="color: #94A3B8;">All Submitted Tickets</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="card p-3 rounded-4" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="small fw-semibold" style="color: #94A3B8;">LearnSphere Complaints</div>
+      <div class="fs-3 fw-bold mt-1" style="color: #60A5FA;">{{ platform_stats.learnsphere }}</div>
+      <div class="small" style="color: #94A3B8;">Online Learning Platform</div>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="card p-3 rounded-4" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="small fw-semibold" style="color: #94A3B8;">Maison Fleur Complaints</div>
+      <div class="fs-3 fw-bold mt-1" style="color: #93C5FD;">{{ platform_stats.maison_fleur }}</div>
+      <div class="small" style="color: #94A3B8;">E-Commerce Flower Shop</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <!-- Complaints by Status Card -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm rounded-4 p-4 h-100" style="background-color: #172033; border: 1px solid #263449;">
+      <h5 class="fw-bold mb-3" style="color: #F8FAFC;">Complaints by Status</h5>
+      
+      <div class="list-group list-group-flush" style="background-color: transparent;">
+        <div class="list-group-item d-flex justify-content-between align-items-center py-3 mb-2 rounded-3" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-warning p-2 rounded-circle"></span>
+            <span class="fw-semibold" style="color: #F8FAFC;">Pending Review</span>
+          </div>
+          <span class="badge-status-pill status-pending fs-6 px-3">{{ status_counts.pending }}</span>
+        </div>
+
+        <div class="list-group-item d-flex justify-content-between align-items-center py-3 mb-2 rounded-3" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-info p-2 rounded-circle"></span>
+            <span class="fw-semibold" style="color: #F8FAFC;">In Progress</span>
+          </div>
+          <span class="badge-status-pill status-in-progress fs-6 px-3">{{ status_counts.in_progress }}</span>
+        </div>
+
+        <div class="list-group-item d-flex justify-content-between align-items-center py-3 mb-2 rounded-3" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-success p-2 rounded-circle"></span>
+            <span class="fw-semibold" style="color: #F8FAFC;">Resolved</span>
+          </div>
+          <span class="badge-status-pill status-resolved fs-6 px-3">{{ status_counts.resolved }}</span>
+        </div>
+
+        <div class="list-group-item d-flex justify-content-between align-items-center py-3 mb-2 rounded-3" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-danger p-2 rounded-circle"></span>
+            <span class="fw-semibold" style="color: #F8FAFC;">Rejected</span>
+          </div>
+          <span class="badge-status-pill status-rejected fs-6 px-3">{{ status_counts.rejected }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resolution Performance & Service Breakdown Card -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm rounded-4 p-4 h-100" style="background-color: #172033; border: 1px solid #263449;">
+      <h5 class="fw-bold mb-3" style="color: #F8FAFC;">Resolution Efficiency</h5>
+      
+      {% set total_eval = status_counts.pending + status_counts.in_progress + status_counts.resolved + status_counts.rejected %}
+      {% if total_eval > 0 %}
+        {% set res_rate = ((status_counts.resolved / total_eval) * 100) | round(1) %}
+      {% else %}
+        {% set res_rate = 0 %}
+      {% endif %}
+
+      <div class="text-center py-3">
+        <h2 class="display-4 fw-bold mb-1" style="color: #93C5FD;">{{ res_rate }}%</h2>
+        <span class="small" style="color: #94A3B8;">Overall Resolution Rate</span>
+      </div>
+
+      <div class="progress mt-2" style="height: 12px; border-radius: 8px; background-color: #111827; border: 1px solid #263449;">
+        <div class="progress-bar" style="width: {{ res_rate }}%; background-color: #34D399;"></div>
+      </div>
+
+      <p class="small text-center mt-3" style="color: #94A3B8;">
+        {{ status_counts.resolved }} out of {{ total_eval }} total complaints resolved.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Category Breakdown Table -->
+<div class="card shadow-sm rounded-4 p-4" style="background-color: #172033; border: 1px solid #263449;">
+  <h5 class="fw-bold mb-3" style="color: #F8FAFC;">Category Breakdown</h5>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0" style="background-color: #172033; color: #F8FAFC;">
+      <thead style="background-color: #111827; color: #94A3B8; border-bottom: 1px solid #263449;">
+        <tr>
+          <th style="color: #94A3B8;">Category Name</th>
+          <th style="color: #94A3B8;">Total Submitted</th>
+          <th style="color: #94A3B8;">Pending</th>
+          <th style="color: #94A3B8;">In Progress</th>
+          <th style="color: #94A3B8;">Resolved</th>
+          <th style="color: #94A3B8;">Rejected</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cat in category_stats %}
+          <tr style="border-bottom: 1px solid #263449;">
+            <td class="fw-bold" style="color: #F8FAFC;">{{ cat.category_name }}</td>
+            <td><span class="badge px-3" style="background-color: #111827; color: #93C5FD; border: 1px solid #263449;">{{ cat.total }}</span></td>
+            <td><span class="badge-status-pill status-pending">{{ cat.pending }}</span></td>
+            <td><span class="badge-status-pill status-in-progress">{{ cat.in_progress }}</span></td>
+            <td><span class="badge-status-pill status-resolved">{{ cat.resolved }}</span></td>
+            <td><span class="badge-status-pill status-rejected">{{ cat.rejected }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

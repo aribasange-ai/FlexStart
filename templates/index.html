@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ServiceHub CRM - Customer Complaint Management System</title>
+  <meta name="description" content="ServiceHub CRM helps you raise complaints, track status, and get quick resolutions – all in one place.">
+  <meta name="keywords" content="CRM, ServiceHub, Customer Complaints, Complaint Tracking">
+
+  <!-- Favicons -->
+  <link href="{{ url_for('static', filename='img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/aos/aos.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+</head>
+
+<body class="index-page" style="background-color: #0B1220; color: #F8FAFC;">
+
+  <header id="header" class="header d-flex align-items-center fixed-top shadow-sm" style="background-color: #111827; border-bottom: 1px solid #263449;">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{{ url_for('index') }}" class="logo d-flex align-items-center me-auto me-lg-4 text-decoration-none">
+        <div class="logo-icon-wrap me-2 d-flex align-items-center justify-content-center rounded-3" style="background: linear-gradient(135deg, #93C5FD, #60A5FA);">
+          <i class="bi bi-headset text-dark fs-5"></i>
+        </div>
+        <div class="d-flex flex-column">
+          <span class="sitename fw-bold" style="color: #F8FAFC; font-size: 20px; line-height: 1.1; font-family: 'Poppins', sans-serif;">ServiceHub <span style="color: #93C5FD;">CRM</span></span>
+          <small style="color: #94A3B8; font-size: 11px; font-weight: 500;">Customer Complaint Management System</small>
+        </div>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}#hero" class="active fw-semibold">Home</a></li>
+          <li><a href="{{ url_for('index') }}#about" class="fw-semibold">About Us</a></li>
+          <li><a href="{{ url_for('index') }}#features" class="fw-semibold">Features</a></li>
+          <li><a href="{{ url_for('index') }}#contact" class="fw-semibold">Contact Us</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2 ms-lg-3 ms-auto me-3 me-xl-0">
+        <a href="{{ url_for('login') }}" class="btn btn-nav-login d-inline-flex align-items-center gap-1">
+          <i class="bi bi-person-circle"></i> Login
+        </a>
+        <a href="{{ url_for('register') }}" class="btn btn-nav-register d-inline-flex align-items-center gap-1">
+          <i class="bi bi-person-plus-fill"></i> Register
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section position-relative overflow-hidden" style="background-color: #0B1220;">
+      <div class="hero-bg-shape"></div>
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="fade-up">
+            <h1 class="hero-title fw-bold" style="color: #F8FAFC;">We’re Here to Resolve <span class="text-primary" style="color: #93C5FD !important;">Your Issues</span></h1>
+            <p class="hero-subtitle mt-3 mb-4" style="color: #94A3B8;">ServiceHub CRM helps you raise complaints, track status, and get quick resolutions – all in one place.</p>
+            <div class="d-flex flex-column flex-sm-row gap-3 hero-action-btns">
+              <a href="{{ url_for('hero_submit_complaint') }}" class="btn btn-hero-primary d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-pencil-square"></i> Submit a Complaint
+              </a>
+              <a href="{{ url_for('hero_track_complaint') }}" class="btn btn-hero-secondary d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-search"></i> Track Complaint
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 hero-img text-center" data-aos="zoom-in" data-aos-delay="100">
+            <div class="hero-image-wrapper position-relative">
+              <img src="{{ url_for('static', filename='img/hero-crm-dashboard.png') }}" class="img-fluid rounded-4 shadow-lg hero-main-img" alt="ServiceHub CRM Dashboard Mockup" style="border: 1px solid #263449;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Choose ServiceHub CRM? Section -->
+        <div class="why-choose-section mt-5 pt-5">
+          <div class="text-center mb-4" data-aos="fade-up">
+            <h2 class="section-heading fw-bold" style="color: #F8FAFC; font-size: 32px;">Why Choose <span style="color: #93C5FD;">ServiceHub CRM?</span></h2>
+          </div>
+          
+          <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-card h-100 p-4 rounded-4 shadow-sm d-flex align-items-start gap-3" style="background-color: #172033; border: 1px solid #263449;">
+                <div class="feature-icon-wrap rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #111827; border: 1px solid #263449; color: #93C5FD; width: 48px; height: 48px;">
+                  <i class="bi bi-journal-text fs-5"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold mb-1" style="font-size: 16px; color: #F8FAFC;">Easy Complaint Submission</h5>
+                  <p class="small mb-0" style="color: #94A3B8;">Submit your complaints in just a few simple steps.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-card h-100 p-4 rounded-4 shadow-sm d-flex align-items-start gap-3" style="background-color: #172033; border: 1px solid #263449;">
+                <div class="feature-icon-wrap rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #111827; border: 1px solid #263449; color: #60A5FA; width: 48px; height: 48px;">
+                  <i class="bi bi-search fs-5"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold mb-1" style="font-size: 16px; color: #F8FAFC;">Real-time Tracking</h5>
+                  <p class="small mb-0" style="color: #94A3B8;">Track the status of your complaints in real-time.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-card h-100 p-4 rounded-4 shadow-sm d-flex align-items-start gap-3" style="background-color: #172033; border: 1px solid #263449;">
+                <div class="feature-icon-wrap rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #111827; border: 1px solid #263449; color: #93C5FD; width: 48px; height: 48px;">
+                  <i class="bi bi-person-check fs-5"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold mb-1" style="font-size: 16px; color: #F8FAFC;">Quick Resolution</h5>
+                  <p class="small mb-0" style="color: #94A3B8;">Our team ensures faster resolution of your issues.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+              <div class="feature-card h-100 p-4 rounded-4 shadow-sm d-flex align-items-start gap-3" style="background-color: #172033; border: 1px solid #263449;">
+                <div class="feature-icon-wrap rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #111827; border: 1px solid #263449; color: #60A5FA; width: 48px; height: 48px;">
+                  <i class="bi bi-shield-check fs-5"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold mb-1" style="font-size: 16px; color: #F8FAFC;">Secure & Reliable</h5>
+                  <p class="small mb-0" style="color: #94A3B8;">Your data is safe with us. We ensure complete security.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metrics Bar -->
+          <div class="metrics-bar mt-4 p-4 rounded-4 shadow-sm" style="background-color: #172033; border: 1px solid #263449;" data-aos="fade-up" data-aos-delay="200">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-3 col-6 border-end-md">
+                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                  <div class="metric-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #111827; color: #93C5FD; width: 48px; height: 48px; border: 1px solid #263449;">
+                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="fw-bold mb-0" style="color: #F8FAFC; font-size: 22px;">10,245</h3>
+                    <span class="small" style="color: #94A3B8;">Total Complaints</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-6 border-end-md">
+                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                  <div class="metric-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #111827; color: #34D399; width: 48px; height: 48px; border: 1px solid #263449;">
+                    <i class="bi bi-check-circle-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="fw-bold mb-0" style="color: #F8FAFC; font-size: 22px;">7,542</h3>
+                    <span class="small" style="color: #94A3B8;">Resolved Complaints</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-6 border-end-md">
+                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                  <div class="metric-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #111827; color: #60A5FA; width: 48px; height: 48px; border: 1px solid #263449;">
+                    <i class="bi bi-clock-history fs-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="fw-bold mb-0" style="color: #F8FAFC; font-size: 22px;">1,893</h3>
+                    <span class="small" style="color: #94A3B8;">In Progress</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-6">
+                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                  <div class="metric-icon rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="background-color: #111827; color: #93C5FD; width: 48px; height: 48px; border: 1px solid #263449;">
+                    <i class="bi bi-emoji-smile-fill fs-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="fw-bold mb-0" style="color: #F8FAFC; font-size: 22px;">98%</h3>
+                    <span class="small" style="color: #94A3B8;">Customer Satisfaction</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section" style="background-color: #0B1220;">
+
+      <div class="container" data-aos="fade-up">
+        <div class="row gx-0">
+
+          <div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-up" data-aos-delay="200">
+            <div class="content" style="background-color: #172033; border: 1px solid #263449; border-radius: 16px;">
+              <h3 style="color: #93C5FD;">Who We Are</h3>
+              <h2 style="color: #F8FAFC;">Your trusted platform for seamless complaint reporting and resolution.</h2>
+              <p style="color: #94A3B8;">
+ServiceHub CRM is a customer complaint management system designed to simplify the process of reporting, tracking, and resolving customer issues.
+ Our platform provides a secure and user-friendly environment where users can submit complaints,
+  monitor their status in real time, and receive timely updates. With an efficient complaint management
+   process and an easy-to-use interface, ServiceHub CRM helps improve communication between customers and administrators,
+    ensuring faster resolutions and better customer satisfaction.
+              </p>
+              
+            </div>
+          </div>
+
+          <div class="col-lg-6 d-flex align-items-center" data-aos="zoom-out" data-aos-delay="200">
+            <img src="{{ url_for('static', filename='img/about.jpg') }}" class="img-fluid rounded-4" alt="" style="border: 1px solid #263449;">
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section" style="background-color: #0B1220;">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item d-flex align-items-center w-100 h-100" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+              <i class="bi bi-emoji-smile flex-shrink-0" style="color: #93C5FD;"></i>
+              <div>
+                <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter" style="color: #F8FAFC;"></span>
+                <p style="color: #94A3B8;">Happy Clients</p>
+              </div>
+            </div>
+          </div><!-- End Stats Item -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item d-flex align-items-center w-100 h-100" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+              <i class="bi bi-headset flex-shrink-0" style="color: #34D399;"></i>
+              <div>
+                <span data-purecounter-start="0" data-purecounter-end="1463" data-purecounter-duration="1" class="purecounter" style="color: #F8FAFC;"></span>
+                <p style="color: #94A3B8;">Hours Of Support</p>
+              </div>
+            </div>
+          </div><!-- End Stats Item -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item d-flex align-items-center w-100 h-100" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+              <i class="bi bi-people flex-shrink-0" style="color: #60A5FA;"></i>
+              <div>
+                <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter" style="color: #F8FAFC;"></span>
+                <p style="color: #94A3B8;">Services Provided</p>
+              </div>
+            </div>
+          </div><!-- End Stats Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Stats Section -->
+
+    <!-- Features Section -->
+    <section id="features" class="features section" style="background-color: #0B1220;">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2 style="background: rgba(147, 197, 253, 0.15); color: #93C5FD;">Features</h2>
+        <p style="color: #F8FAFC;">Our Advanced Features<br></p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-5">
+
+          <div class="col-xl-6" data-aos="zoom-out" data-aos-delay="100">
+            <img src="{{ url_for('static', filename='img/features.png') }}" class="img-fluid rounded-4" alt="ServiceHub Features">
+          </div>
+
+          <div class="col-xl-6 d-flex">
+            <div class="row align-self-center gy-4">
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-box d-flex align-items-center" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+                  <i class="bi bi-check" style="background: #111827; color: #93C5FD;"></i>
+                  <h3 style="color: #F8FAFC;">Easy Complaint Submission</h3>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-box d-flex align-items-center" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+                  <i class="bi bi-check" style="background: #111827; color: #93C5FD;"></i>
+                  <h3 style="color: #F8FAFC;">Real-Time Status Tracking</h3>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-box d-flex align-items-center" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+                  <i class="bi bi-check" style="background: #111827; color: #93C5FD;"></i>
+                  <h3 style="color: #F8FAFC;">Secure User Authentication</h3>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-box d-flex align-items-center" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+                  <i class="bi bi-check" style="background: #111827; color: #93C5FD;"></i>
+                  <h3 style="color: #F8FAFC;">Admin Complaint Management</h3>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-box d-flex align-items-center" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+                  <i class="bi bi-check" style="background: #111827; color: #93C5FD;"></i>
+                  <h3 style="color: #F8FAFC;">Instant Notifications</h3>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6" data-aos="fade-up" data-aos-delay="700">
+                <div class="feature-box d-flex align-items-center" style="background-color: #172033; border: 1px solid #263449; border-radius: 12px;">
+                  <i class="bi bi-check" style="background: #111827; color: #93C5FD;"></i>
+                  <h3 style="color: #F8FAFC;">Feedback & Rating System</h3>
+                </div>
+              </div><!-- End Feature Item -->
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Features Section -->
+
+    <!-- Alt Features Section -->
+    <section id="alt-features" class="alt-features section" style="background-color: #0B1220;">
+
+      <div class="container">
+
+        <div class="row gy-5">
+
+          <div class="col-xl-7 d-flex order-2 order-xl-1" data-aos="fade-up" data-aos-delay="200">
+
+            <div class="row align-self-center gy-5">
+
+              <div class="col-md-6 icon-box">
+                <i class="bi bi-journal-plus" style="color: #93C5FD;"></i>
+                <div>
+                  <h4 style="color: #F8FAFC;">Easy Complaint Submission</h4>
+                  <p style="color: #94A3B8;">Submit complaints in just a few simple steps.</p>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6 icon-box">
+                <i class="bi bi-activity" style="color: #93C5FD;"></i>
+                <div>
+                  <h4 style="color: #F8FAFC;">Real-Time Status Tracking</h4>
+                  <p style="color: #94A3B8;">Monitor complaint progress from submission to resolution.</p>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6 icon-box">
+                <i class="bi bi-shield-lock" style="color: #93C5FD;"></i>
+                <div>
+                  <h4 style="color: #F8FAFC;">Secure User Authentication</h4>
+                  <p style="color: #94A3B8;">Protected login and registration for authorized access.</p>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6 icon-box">
+                <i class="bi bi-gear-wide-connected" style="color: #93C5FD;"></i>
+                <div>
+                  <h4 style="color: #F8FAFC;">Admin Complaint Management</h4>
+                  <p style="color: #94A3B8;">Manage, assign, update, and resolve complaints efficiently.</p>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6 icon-box">
+                <i class="bi bi-bell-fill" style="color: #93C5FD;"></i>
+                <div>
+                  <h4 style="color: #F8FAFC;">Instant Notifications</h4>
+                  <p style="color: #94A3B8;">Receive updates whenever your complaint status changes.</p>
+                </div>
+              </div><!-- End Feature Item -->
+
+              <div class="col-md-6 icon-box">
+                <i class="bi bi-star-fill" style="color: #93C5FD;"></i>
+                <div>
+                  <h4 style="color: #F8FAFC;">Feedback & Rating System</h4>
+                  <p style="color: #94A3B8;">Share your feedback after the complaint has been resolved.</p>
+                </div>
+              </div><!-- End Feature Item -->
+
+            </div>
+
+          </div>
+
+          <div class="col-xl-5 d-flex align-items-center order-1 order-xl-2" data-aos="fade-up" data-aos-delay="100">
+            <img src="{{ url_for('static', filename='img/alt-features.png') }}" class="img-fluid rounded-4" alt="ServiceHub Features Details">
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Alt Features Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section" style="background-color: #0B1220;">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2 style="background: rgba(147, 197, 253, 0.15); color: #93C5FD;">Contact</h2>
+        <p style="color: #F8FAFC;">Contact Us</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row g-4 justify-content-center">
+
+          <!-- Card 1: Address -->
+          <div class="col-xl-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+            <div class="info-item w-100 h-100 p-4 rounded-4 d-flex flex-column align-items-center text-center justify-content-center shadow-sm" style="background-color: #172033; border: 1px solid #263449;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; background-color: #111827; border: 1px solid #263449; color: #93C5FD; font-size: 22px;">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <h3 class="fw-bold fs-5 mb-2" style="color: #F8FAFC;">Address</h3>
+              <p class="mb-1 small" style="color: #94A3B8;">A108 Adam Street</p>
+              <p class="mb-0 small" style="color: #94A3B8;">New York, NY 535022</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Call Us -->
+          <div class="col-xl-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
+            <div class="info-item w-100 h-100 p-4 rounded-4 d-flex flex-column align-items-center text-center justify-content-center shadow-sm" style="background-color: #172033; border: 1px solid #263449;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; background-color: #111827; border: 1px solid #263449; color: #93C5FD; font-size: 22px;">
+                <i class="bi bi-telephone"></i>
+              </div>
+              <h3 class="fw-bold fs-5 mb-2" style="color: #F8FAFC;">Call Us</h3>
+              <p class="mb-1 small" style="color: #94A3B8;">+1 5589 55488 55</p>
+              <p class="mb-0 small" style="color: #94A3B8;">+1 6678 254445 41</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Email Us -->
+          <div class="col-xl-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="400">
+            <div class="info-item w-100 h-100 p-4 rounded-4 d-flex flex-column align-items-center text-center justify-content-center shadow-sm" style="background-color: #172033; border: 1px solid #263449;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; background-color: #111827; border: 1px solid #263449; color: #93C5FD; font-size: 22px;">
+                <i class="bi bi-envelope"></i>
+              </div>
+              <h3 class="fw-bold fs-5 mb-2" style="color: #F8FAFC;">Email Us</h3>
+              <p class="mb-1 small" style="color: #94A3B8;">info@example.com</p>
+              <p class="mb-0 small" style="color: #94A3B8;">contact@example.com</p>
+            </div>
+          </div>
+
+          <!-- Card 4: Open Hours -->
+          <div class="col-xl-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="500">
+            <div class="info-item w-100 h-100 p-4 rounded-4 d-flex flex-column align-items-center text-center justify-content-center shadow-sm" style="background-color: #172033; border: 1px solid #263449;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; background-color: #111827; border: 1px solid #263449; color: #93C5FD; font-size: 22px;">
+                <i class="bi bi-clock"></i>
+              </div>
+              <h3 class="fw-bold fs-5 mb-2" style="color: #F8FAFC;">Open Hours</h3>
+              <p class="mb-1 small" style="color: #94A3B8;">Monday - Friday</p>
+              <p class="mb-0 small" style="color: #94A3B8;">9:00AM - 05:00PM</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Contact Section -->
+
+  </main>
+
+  <footer id="footer" class="footer" style="background-color: #111827; border-top: 1px solid #263449; color: #F8FAFC;">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center me-auto text-decoration-none">
+            <div class="logo-icon-wrap me-2 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #93C5FD, #60A5FA);">
+              <i class="bi bi-headset text-dark fs-5"></i>
+            </div>
+            <span class="sitename fw-bold" style="color: #F8FAFC; font-size: 20px;">ServiceHub <span style="color: #93C5FD;">CRM</span></span>
+          </a>
+          <div class="footer-contact pt-3" style="color: #94A3B8;">
+            <p>A108 Adam Street</p>
+            <p>New York, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>info@servicehubcrm.com</span></p>
+          </div>
+        </div>
+
+        
+
+        
+
+        <div class="col-lg-4 col-md-12">
+          <h4 style="color: #F8FAFC;">Follow Us</h4>
+          <p style="color: #94A3B8;">Streamlining customer complaint management and resolution with real-time tracking.</p>
+          <div class="social-links d-flex">
+            <a href="" style="background-color: #172033; border: 1px solid #263449; color: #93C5FD;"><i class="bi bi-twitter-x"></i></a>
+            <a href="" style="background-color: #172033; border: 1px solid #263449; color: #93C5FD;"><i class="bi bi-facebook"></i></a>
+            <a href="" style="background-color: #172033; border: 1px solid #263449; color: #93C5FD;"><i class="bi bi-instagram"></i></a>
+            <a href="" style="background-color: #172033; border: 1px solid #263449; color: #93C5FD;"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4" style="border-top: 1px solid #263449; color: #94A3B8;">
+      <p>© <span>2026</span> <strong class="px-1 sitename" style="color: #F8FAFC;">ServiceHub CRM</strong>. <span>All Rights Reserved</span></p>
+      <div class="credits" style="color: #94A3B8;">
+        Designed by <a href="https://bootstrapmade.com/" style="color: #93C5FD;">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/" style="color: #93C5FD;">DevTools</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" title="Back to top" style="background: linear-gradient(135deg, #93C5FD, #60A5FA);"><i class="bi bi-headset" style="color: #0B1220;"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/php-email-form/validate.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/aos/aos.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/glightbox/js/glightbox.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/purecounter/purecounter_vanilla.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/imagesloaded/imagesloaded.pkgd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/swiper/swiper-bundle.min.js') }}"></script>
+
+  <!-- Main JS File -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>

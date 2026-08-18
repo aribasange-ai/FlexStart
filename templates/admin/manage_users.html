@@ -1,0 +1,69 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Manage Users - ServiceHub CRM{% endblock %}
+{% block page_heading %}Manage Registered Users{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm rounded-4 p-4" style="background-color: #172033; border: 1px solid #263449;">
+  <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+      <h4 class="fw-bold mb-1" style="color: #F8FAFC;">User Directory</h4>
+      <p class="small mb-0" style="color: #94A3B8;">View all registered users and their complaint history.</p>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0" style="background-color: #172033; color: #F8FAFC;">
+      <thead style="background-color: #111827; color: #94A3B8; border-bottom: 1px solid #263449;">
+        <tr>
+          <th style="color: #94A3B8;"># ID</th>
+          <th style="color: #94A3B8;">Full Name</th>
+          <th style="color: #94A3B8;">Email Address</th>
+          <th style="color: #94A3B8;">Phone Number</th>
+          <th style="color: #94A3B8;">Account Role</th>
+          <th style="color: #94A3B8;">Registered Date</th>
+          <th style="color: #94A3B8;">Total Complaints</th>
+          <th class="text-center" style="color: #94A3B8;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr style="border-bottom: 1px solid #263449;">
+            <td class="fw-bold" style="color: #94A3B8;">#{{ u.id }}</td>
+            <td class="fw-bold" style="color: #F8FAFC;">
+              <div class="d-flex align-items-center gap-2">
+                <div class="rounded-circle fw-bold d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-size: 13px; background-color: #111827; border: 1px solid #263449; color: #93C5FD;">
+                  {{ u.name[0] | upper }}
+                </div>
+                {{ u.name }}
+              </div>
+            </td>
+            <td style="color: #94A3B8;">{{ u.email }}</td>
+            <td style="color: #94A3B8;">{{ u.phone }}</td>
+            <td>
+              {% if u.role == 'admin' %}
+                <span class="badge bg-danger">Admin</span>
+              {% else %}
+                <span class="badge px-2 py-1" style="background-color: #111827; color: #93C5FD; border: 1px solid #263449;">User</span>
+              {% endif %}
+            </td>
+            <td class="small" style="color: #94A3B8;">{{ u.created_at }}</td>
+            <td><span class="badge rounded-pill px-3" style="background-color: #111827; color: #F8FAFC; border: 1px solid #263449;">{{ u.complaint_count }}</span></td>
+            <td class="text-center">
+              {% if u.role == 'admin' %}
+                <button class="btn btn-sm rounded-3" disabled title="Admin account cannot be deleted" style="background-color: #111827; border: 1px solid #263449; color: #94A3B8;">
+                  <i class="bi bi-shield-lock"></i> Protected
+                </button>
+              {% else %}
+                <a href="{{ url_for('admin_delete_user', user_id=u.id) }}" class="btn btn-sm btn-outline-danger rounded-3" title="Delete User" onclick="return confirm('Are you sure you want to delete user {{ u.name }}? All associated complaints will also be removed.')">
+                  <i class="bi bi-trash"></i> Delete
+                </a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

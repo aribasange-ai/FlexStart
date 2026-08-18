@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Our Services - ServiceHub CRM</title>
+  <meta name="description" content="Select a company and choose a complaint category that best describes your issue on ServiceHub CRM.">
+  <meta name="keywords" content="ServiceHub CRM, Services, LearnSphere, Maison Fleur, Complaint Categories">
+
+  <!-- Favicons -->
+  <link href="{{ url_for('static', filename='img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/aos/aos.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+
+  <style>
+    /* Guarantee visibility for AOS animated blocks */
+    [data-aos] {
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+    }
+
+    .company-selection-card {
+      background: #172033;
+      border: 1px solid #263449;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+    }
+    .company-selection-card:hover {
+      transform: translateY(-5px) !important;
+      border-color: #93C5FD;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .company-selection-card.selected-company {
+      border-color: #93C5FD;
+      background: #111827;
+      box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.15);
+    }
+    .company-card-img-wrap {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid #263449;
+    }
+    .company-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .company-selection-card:hover .company-card-img-wrap img {
+      transform: scale(1.05);
+    }
+    .company-badge-learnsphere {
+      background-color: #111827;
+      color: #93C5FD;
+      border: 1px solid #263449;
+    }
+    .company-badge-maisonfleur {
+      background-color: #111827;
+      color: #60A5FA;
+      border: 1px solid #263449;
+    }
+    .issue-card {
+      background: #172033;
+      border: 1px solid #263449;
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .issue-card:hover {
+      transform: translateY(-3px) !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      border-color: #93C5FD;
+    }
+    .issue-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+      background-color: #111827 !important;
+      border: 1px solid #263449;
+      color: #93C5FD !important;
+    }
+  </style>
+</head>
+
+<body class="services-page" style="background-color: #0B1220; color: #F8FAFC;">
+
+  <!-- Header -->
+  <header id="header" class="header d-flex align-items-center fixed-top shadow-sm" style="background-color: #111827; border-bottom: 1px solid #263449;">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="{{ url_for('index') }}" class="logo d-flex align-items-center me-auto me-lg-4 text-decoration-none">
+        <div class="logo-icon-wrap me-2 d-flex align-items-center justify-content-center rounded-3" style="background: linear-gradient(135deg, #93C5FD, #60A5FA);">
+          <i class="bi bi-headset text-dark fs-5"></i>
+        </div>
+        <div class="d-flex flex-column">
+          <span class="sitename fw-bold" style="color: #F8FAFC; font-size: 20px; line-height: 1.1; font-family: 'Poppins', sans-serif;">ServiceHub <span style="color: #93C5FD;">CRM</span></span>
+          <small style="color: #94A3B8; font-size: 11px; font-weight: 500;">Customer Complaint Management System</small>
+        </div>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{{ url_for('index') }}#hero" class="fw-semibold">Home</a></li>
+          <li><a href="{{ url_for('index') }}#about" class="fw-semibold">About Us</a></li>
+          <li><a href="{{ url_for('services') }}" class="active fw-semibold">Services</a></li>
+          <li><a href="{{ url_for('index') }}#features" class="fw-semibold">Features</a></li>
+          <li><a href="{{ url_for('index') }}#contact" class="fw-semibold">Contact Us</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2 ms-lg-3 ms-auto me-3 me-xl-0">
+        {% if session.get('user_id') %}
+          {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}" class="btn rounded-3 px-3 d-inline-flex align-items-center gap-1" style="background-color: #93C5FD; color: #0B1220; font-weight: 600;">
+              <i class="bi bi-grid-fill"></i> Admin Dashboard
+            </a>
+          {% else %}
+            <a href="{{ url_for('user_dashboard') }}" class="btn rounded-3 px-3 d-inline-flex align-items-center gap-1" style="background-color: #93C5FD; color: #0B1220; font-weight: 600;">
+              <i class="bi bi-grid-fill"></i> User Dashboard
+            </a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary rounded-3 px-3" style="color: #94A3B8; border-color: #263449;">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-nav-login d-inline-flex align-items-center gap-1">
+            <i class="bi bi-person-circle"></i> Login
+          </a>
+          <a href="{{ url_for('register') }}" class="btn btn-nav-register d-inline-flex align-items-center gap-1">
+            <i class="bi bi-person-plus-fill"></i> Register
+          </a>
+        {% endif %}
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main" style="padding-top: 130px; padding-bottom: 80px; background-color: #0B1220;">
+
+    <!-- Services Section -->
+    <section id="services-page-section" class="services-page-section" style="background-color: #0B1220;">
+      <div class="container">
+        
+        <!-- Header Title & Subtitle -->
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h1 class="services-header-title fw-bold mb-2" style="color: #F8FAFC;">Where Do You Need Help?</h1>
+          <div class="d-flex align-items-center justify-content-center gap-1 mb-3">
+            <span class="title-underline-bar" style="background-color: #93C5FD;"></span>
+            <span class="title-underline-dot" style="background-color: #60A5FA;"></span>
+          </div>
+          <p class="services-header-subtitle mx-auto" style="max-width: 680px; font-size: 16px; color: #94A3B8;">
+            Choose the platform or service related to your issue.
+          </p>
+        </div>
+
+        <!-- STEP 1: SELECT PLATFORM/SERVICE -->
+        <div class="mb-5" data-aos="fade-up" data-aos-delay="100">
+          <h4 class="fw-bold mb-3 text-center" style="color: #F8FAFC;">Where Do You Need Help?</h4>
+          <div class="row g-4 justify-content-center">
+            
+            <!-- Service Platform 1: LearnSphere -->
+            <div class="col-lg-5 col-md-6">
+              <div class="company-selection-card h-100 p-4" id="company-card-learnsphere" onclick="selectCompany('LearnSphere')">
+                <div class="company-card-img-wrap rounded-3 mb-3">
+                  <img src="{{ url_for('static', filename='img/learnsphere_card.jpg') }}" alt="LearnSphere Platform">
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <h3 class="fw-bold mb-0" style="color: #F8FAFC;">LearnSphere</h3>
+                  <span class="badge company-badge-learnsphere px-3 py-2 rounded-pill small">Online Learning Platform</span>
+                </div>
+                <p class="small mb-3" style="color: #94A3B8;">
+                  Online Learning & Course Platform offering digital courses, assignment grading, quizzes, and automated course completion certificates.
+                </p>
+                <button class="btn btn-outline-primary btn-sm w-100 rounded-3 fw-semibold py-2 d-flex align-items-center justify-content-center gap-2" id="btn-learnsphere" style="color: #93C5FD; border-color: #263449;">
+                  <i class="bi bi-mortarboard-fill"></i> Select LearnSphere
+                </button>
+              </div>
+            </div>
+
+            <!-- Service Platform 2: Maison Fleur -->
+            <div class="col-lg-5 col-md-6">
+              <div class="company-selection-card h-100 p-4" id="company-card-maisonfleur" onclick="selectCompany('Maison Fleur')">
+                <div class="company-card-img-wrap rounded-3 mb-3">
+                  <img src="{{ url_for('static', filename='img/maison_fleur_card.jpg') }}" alt="Maison Fleur Boutique">
+                </div>
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <h3 class="fw-bold mb-0" style="color: #F8FAFC;">Maison Fleur</h3>
+                  <span class="badge company-badge-maisonfleur px-3 py-2 rounded-pill small">E-Commerce Flower Shop</span>
+                </div>
+                <p class="small mb-3" style="color: #94A3B8;">
+                  Premium online flower boutique where customers browse bouquet collections, place floral orders, track home delivery, and request customer service.
+                </p>
+                <button class="btn btn-outline-primary btn-sm w-100 rounded-3 fw-semibold py-2 d-flex align-items-center justify-content-center gap-2" id="btn-maisonfleur" style="color: #93C5FD; border-color: #263449;">
+                  <i class="bi bi-flower1"></i> Select Maison Fleur
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- STEP 2: SELECT ISSUE -->
+        <div id="issues-container" class="mt-5" data-aos="fade-up">
+          <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4" style="border-color: #263449 !important;">
+            <div>
+              <h4 class="fw-bold mb-1" style="color: #F8FAFC;">What Can We Help You With?</h4>
+              <p class="small mb-0" style="color: #94A3B8;">Select the complaint category for <span id="selected-company-title" class="fw-semibold" style="color: #93C5FD;">LearnSphere</span> to proceed.</p>
+            </div>
+            <span class="badge px-3 py-2 rounded-pill" id="selected-company-badge" style="background-color: #93C5FD; color: #0B1220;">LearnSphere</span>
+          </div>
+
+          <!-- LearnSphere 5 Issues Container -->
+          <div id="issues-learnsphere" class="row g-4">
+            <!-- 1. Login & Account Issue -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-shield-lock"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">1. Login & Account Issue</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">Problems with login, password reset, or account access on the LearnSphere platform.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('LearnSphere', 'Login & Account Issue')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+
+            <!-- 2. Course Access Issue -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-journal-bookmark"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">2. Course Access Issue</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">An enrolled course is not appearing, locked, or cannot be accessed from your student dashboard.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('LearnSphere', 'Course Access Issue')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+
+            <!-- 3. Quiz & Assignment Issue -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-file-earmark-check"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">3. Quiz & Assignment Issue</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">Problems with quiz submission, assignment upload errors, grading errors, or result calculation.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('LearnSphere', 'Quiz & Assignment Issue')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+
+            <!-- 4. Certificate Issue -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-award"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">4. Certificate Issue</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">Certificate is not generating, downloading, or displaying correctly after course completion.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('LearnSphere', 'Certificate Issue')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+
+            <!-- 5. Technical Issue -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-cpu"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">5. Technical Issue</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">General technical problems, UI bugs, or platform glitches on the LearnSphere website.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('LearnSphere', 'Technical Issue')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Maison Fleur 5 Issues Container -->
+          <div id="issues-maisonfleur" class="row g-4 d-none">
+            <!-- 1. Order Issue -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-bag-check"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">1. Order Issue</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">Problems placing a flower order, incorrect order item details, or checkout failure.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('Maison Fleur', 'Order Issue')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+
+            <!-- 2. Delivery Delay -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-truck"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">2. Delivery Delay</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">The flower bouquet order has not been delivered within the expected time or slot.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('Maison Fleur', 'Delivery Delay')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+
+            <!-- 3. Damaged/Wilted Flowers -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-flower1"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">3. Damaged/Wilted Flowers</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">Flowers were delivered damaged, wilted, crushed, or in poor quality condition.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('Maison Fleur', 'Damaged/Wilted Flowers')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+
+            <!-- 4. Payment Issue -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-credit-card"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">4. Payment Issue</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">Payment failed or payment status was not updated correctly after bank deduction.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('Maison Fleur', 'Payment Issue')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+
+            <!-- 5. Refund/Replacement Request -->
+            <div class="col-lg-4 col-md-6">
+              <div class="issue-card">
+                <div>
+                  <div class="issue-icon-box">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2" style="color: #F8FAFC;">5. Refund/Replacement Request</h5>
+                  <p class="small mb-3" style="color: #94A3B8;">Customer wants a refund or replacement for their bouquet order due to issue.</p>
+                </div>
+                <a href="javascript:void(0)" onclick="proceedToComplaint('Maison Fleur', 'Refund/Replacement Request')" class="btn btn-sm rounded-3 py-2 fw-semibold w-100" style="background-color: #93C5FD; color: #0B1220;">
+                  Select & Submit Complaint
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer" style="background-color: #111827; border-top: 1px solid #263449; color: #F8FAFC;">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="{{ url_for('index') }}" class="d-flex align-items-center me-auto text-decoration-none">
+            <div class="logo-icon-wrap me-2 d-flex align-items-center justify-content-center rounded-3" style="background: linear-gradient(135deg, #93C5FD, #60A5FA);">
+              <i class="bi bi-headset text-dark fs-5"></i>
+            </div>
+            <span class="sitename fw-bold" style="color: #F8FAFC; font-size: 20px;">ServiceHub <span style="color: #93C5FD;">CRM</span></span>
+          </a>
+          <div class="footer-contact pt-3" style="color: #94A3B8;">
+            <p>A108 Adam Street</p>
+            <p>New York, NY 535022</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
+            <p><strong>Email:</strong> <span>info@servicehubcrm.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4 style="color: #F8FAFC;">Useful Links</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right" style="color: #93C5FD;"></i> <a href="{{ url_for('index') }}#hero" style="color: #94A3B8;">Home</a></li>
+            <li><i class="bi bi-chevron-right" style="color: #93C5FD;"></i> <a href="{{ url_for('index') }}#about" style="color: #94A3B8;">About us</a></li>
+            <li><i class="bi bi-chevron-right" style="color: #93C5FD;"></i> <a href="{{ url_for('services') }}" style="color: #94A3B8;">Services</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4 style="color: #F8FAFC;">Our Companies</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right" style="color: #93C5FD;"></i> <a href="javascript:void(0)" onclick="selectCompany('LearnSphere')" style="color: #94A3B8;">LearnSphere Platform</a></li>
+            <li><i class="bi bi-chevron-right" style="color: #93C5FD;"></i> <a href="javascript:void(0)" onclick="selectCompany('MaisonFleur')" style="color: #94A3B8;">Maison Fleur Shop</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4 style="color: #F8FAFC;">Follow Us</h4>
+          <p style="color: #94A3B8;">Streamlining customer complaint management and resolution with real-time tracking.</p>
+          <div class="social-links d-flex">
+            <a href="" style="background-color: #172033; border: 1px solid #263449; color: #93C5FD;"><i class="bi bi-twitter-x"></i></a>
+            <a href="" style="background-color: #172033; border: 1px solid #263449; color: #93C5FD;"><i class="bi bi-facebook"></i></a>
+            <a href="" style="background-color: #172033; border: 1px solid #263449; color: #93C5FD;"><i class="bi bi-instagram"></i></a>
+            <a href="" style="background-color: #172033; border: 1px solid #263449; color: #93C5FD;"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4" style="border-top: 1px solid #263449; color: #94A3B8;">
+      <p>© <span>2026</span> <strong class="px-1 sitename" style="color: #F8FAFC;">ServiceHub CRM</strong>. <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <!-- Vendor JS Files -->
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/aos/aos.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  <script>
+    function selectCompany(companyKey) {
+      const cardLearn = document.getElementById('company-card-learnsphere');
+      const cardMaison = document.getElementById('company-card-maisonfleur');
+      const issuesLearn = document.getElementById('issues-learnsphere');
+      const issuesMaison = document.getElementById('issues-maisonfleur');
+      const companyTitle = document.getElementById('selected-company-title');
+      const companyBadge = document.getElementById('selected-company-badge');
+      const btnLearn = document.getElementById('btn-learnsphere');
+      const btnMaison = document.getElementById('btn-maisonfleur');
+
+      if (companyKey === 'LearnSphere') {
+        cardLearn.classList.add('selected-company');
+        cardMaison.classList.remove('selected-company');
+        issuesLearn.classList.remove('d-none');
+        issuesMaison.classList.add('d-none');
+        companyTitle.textContent = 'LearnSphere';
+        companyBadge.textContent = 'LearnSphere';
+        companyBadge.style.backgroundColor = '#93C5FD';
+        companyBadge.style.color = '#0B1220';
+        btnLearn.style.backgroundColor = '#93C5FD';
+        btnLearn.style.color = '#0B1220';
+        btnMaison.style.backgroundColor = 'transparent';
+        btnMaison.style.color = '#93C5FD';
+      } else {
+        cardMaison.classList.add('selected-company');
+        cardLearn.classList.remove('selected-company');
+        issuesMaison.classList.remove('d-none');
+        issuesLearn.classList.add('d-none');
+        companyTitle.textContent = 'Maison Fleur';
+        companyBadge.textContent = 'Maison Fleur';
+        companyBadge.style.backgroundColor = '#60A5FA';
+        companyBadge.style.color = '#0B1220';
+        btnMaison.style.backgroundColor = '#93C5FD';
+        btnMaison.style.color = '#0B1220';
+        btnLearn.style.backgroundColor = 'transparent';
+        btnLearn.style.color = '#93C5FD';
+      }
+
+      document.getElementById('issues-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function proceedToComplaint(company, issue) {
+      const url = "{{ url_for('user_submit_complaint') }}?company=" + encodeURIComponent(company) + "&issue=" + encodeURIComponent(issue);
+      window.location.href = url;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof AOS !== 'undefined') {
+        AOS.init({ duration: 600, once: true });
+      }
+      selectCompany('LearnSphere');
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,300 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}User Dashboard - ServiceHub CRM{% endblock %}
+
+{% block content %}
+<!-- 4 Statistic Cards Row -->
+<div class="row g-3 mb-4">
+  <!-- Card 1: Total Complaints -->
+  <div class="col-xl-3 col-sm-6">
+    <div class="stat-card-custom" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="stat-icon-circle" style="background-color: #111827; border: 1px solid #263449; color: #93C5FD;">
+        <i class="bi bi-file-earmark-text-fill"></i>
+      </div>
+      <div>
+        <div class="stat-title" style="color: #94A3B8;">Total Complaints</div>
+        <div class="stat-number" style="color: #F8FAFC;">{{ stats.total }}</div>
+        <div class="stat-subtitle" style="color: #94A3B8;">You have submitted</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: Pending -->
+  <div class="col-xl-3 col-sm-6">
+    <div class="stat-card-custom" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="stat-icon-circle" style="background-color: #111827; border: 1px solid #263449; color: #F59E0B;">
+        <i class="bi bi-clock-history"></i>
+      </div>
+      <div>
+        <div class="stat-title" style="color: #94A3B8;">Pending</div>
+        <div class="stat-number" style="color: #F8FAFC;">{{ stats.pending }}</div>
+        <div class="stat-subtitle" style="color: #94A3B8;">Awaiting Response</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: In Progress -->
+  <div class="col-xl-3 col-sm-6">
+    <div class="stat-card-custom" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="stat-icon-circle" style="background-color: #111827; border: 1px solid #263449; color: #60A5FA;">
+        <i class="bi bi-arrow-repeat"></i>
+      </div>
+      <div>
+        <div class="stat-title" style="color: #94A3B8;">In Progress</div>
+        <div class="stat-number" style="color: #F8FAFC;">{{ stats.in_progress }}</div>
+        <div class="stat-subtitle" style="color: #94A3B8;">Being Processed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4: Resolved -->
+  <div class="col-xl-3 col-sm-6">
+    <div class="stat-card-custom" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="stat-icon-circle" style="background-color: #111827; border: 1px solid #263449; color: #34D399;">
+        <i class="bi bi-check-circle-fill"></i>
+      </div>
+      <div>
+        <div class="stat-title" style="color: #94A3B8;">Resolved</div>
+        <div class="stat-number" style="color: #F8FAFC;">{{ stats.resolved }}</div>
+        <div class="stat-subtitle" style="color: #94A3B8;">Successfully Resolved</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Split Section: Left Submit New Complaint Form | Right My Complaints Table -->
+<div class="row g-4">
+  
+  <!-- Left Side: Submit New Complaint Form -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm rounded-4 p-4 h-100" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="d-flex align-items-center gap-2 mb-4">
+        <i class="bi bi-pencil-square fs-5" style="color: #93C5FD;"></i>
+        <h5 class="fw-bold mb-0" style="color: #F8FAFC;">Submit New Complaint</h5>
+      </div>
+
+      <form action="{{ url_for('user_submit_complaint') }}" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        
+        <!-- Company Selection -->
+        <div class="mb-3">
+          <label for="dash_company" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Service / Platform</label>
+          <select name="company" id="dash_company" class="form-select rounded-3 py-2 small fw-semibold" onchange="updateDashIssues()" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+            <option value="LearnSphere">LearnSphere (Online Learning)</option>
+            <option value="Maison Fleur">Maison Fleur (Flower Shop)</option>
+          </select>
+        </div>
+
+        <!-- Issue Selection -->
+        <div class="mb-3">
+          <label for="dash_issue" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Issue Category</label>
+          <select name="complaint_category" id="dash_issue" class="form-select rounded-3 py-2 small" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+            <!-- JS populated -->
+          </select>
+        </div>
+
+        <!-- Subject -->
+        <div class="mb-3">
+          <label for="subject" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Subject</label>
+          <input type="text" name="subject" id="subject" class="form-control rounded-3 py-2 small" placeholder="Enter subject summary" required minlength="5" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Description</label>
+          <textarea name="description" id="description" rows="3" class="form-control rounded-3 small" placeholder="Describe your issue..." required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;"></textarea>
+        </div>
+
+
+
+        <!-- Submit Button -->
+        <div class="text-end">
+          <button type="submit" class="btn rounded-3 px-4 py-2 fw-semibold" style="background-color: #93C5FD; color: #0B1220; border: none;">
+            Submit Complaint
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Side: My Complaints Table -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm rounded-4 p-4 h-100" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-list-stars fs-5" style="color: #93C5FD;"></i>
+          <h5 class="fw-bold mb-0" style="color: #F8FAFC;">My Complaints</h5>
+        </div>
+        <a href="{{ url_for('user_my_complaints') }}" class="btn btn-outline-primary btn-sm rounded-3 px-3" style="color: #93C5FD; border-color: #263449;">View All</a>
+      </div>
+
+      {% if recent_complaints %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0" style="font-size: 13.5px; background-color: #172033; color: #F8FAFC;">
+            <thead style="background-color: #111827; color: #94A3B8; border-bottom: 1px solid #263449;">
+              <tr>
+                <th style="color: #94A3B8;">ID</th>
+                <th style="color: #94A3B8;">Service/Platform</th>
+                <th style="color: #94A3B8;">Issue</th>
+                <th style="color: #94A3B8;">Status</th>
+                <th style="color: #94A3B8;">Date</th>
+                <th class="text-center" style="color: #94A3B8;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in recent_complaints %}
+                <tr style="border-bottom: 1px solid #263449;">
+                  <td class="fw-semibold" style="color: #94A3B8;">{{ item.ticket_number }}</td>
+                  <td>
+                    {% if item.company == 'Maison Fleur' %}
+                      <span class="badge px-2 py-1 small" style="background-color: #111827; color: #60A5FA; border: 1px solid #263449;">Maison Fleur</span>
+                    {% else %}
+                      <span class="badge px-2 py-1 small" style="background-color: #111827; color: #93C5FD; border: 1px solid #263449;">LearnSphere</span>
+                    {% endif %}
+                  </td>
+                  <td class="fw-semibold text-truncate" style="max-width: 140px; color: #F8FAFC;">{{ item.category_name }}</td>
+                  <td>
+                    {% if item.status == 'Pending' %}
+                      <span class="badge-status-pill status-pending">Pending</span>
+                    {% elif item.status == 'In Progress' %}
+                      <span class="badge-status-pill status-in-progress">In Progress</span>
+                    {% elif item.status == 'Resolved' %}
+                      <span class="badge-status-pill status-resolved">Resolved</span>
+                    {% elif item.status == 'Rejected' %}
+                      <span class="badge-status-pill status-rejected">Rejected</span>
+                    {% endif %}
+                  </td>
+                  <td class="small" style="color: #94A3B8;">{{ item.created_at }}</td>
+                  <td class="text-center">
+                    <button class="action-btn-circle" title="View Details" data-bs-toggle="modal" data-bs-target="#userModal{{ item.id }}" style="background-color: #111827; border: 1px solid #263449; color: #93C5FD;">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- User View Detail Modal -->
+                <div class="modal fade" id="userModal{{ item.id }}" tabindex="-1">
+                  <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content rounded-4 shadow" style="background-color: #172033; border: 1px solid #263449; color: #F8FAFC;">
+                      <div class="modal-header" style="border-bottom: 1px solid #263449;">
+                        <h5 class="modal-title fw-bold" style="color: #F8FAFC;">Ticket Details - {{ item.ticket_number }}</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                      </div>
+                      <div class="modal-body p-4">
+                        <div class="row g-3 mb-3">
+                          <div class="col-6">
+                            <span class="small" style="color: #94A3B8;">Company:</span>
+                            <div class="fw-bold" style="color: #F8FAFC;">{{ item.company or 'LearnSphere' }}</div>
+                          </div>
+                          <div class="col-6">
+                            <span class="small" style="color: #94A3B8;">Issue Category:</span>
+                            <div class="fw-bold" style="color: #F8FAFC;">{{ item.category_name }}</div>
+                          </div>
+                        </div>
+
+                        <div class="mb-3">
+                          <span class="small" style="color: #94A3B8;">Subject:</span>
+                          <div class="fw-bold" style="color: #F8FAFC;">{{ item.subject }}</div>
+                        </div>
+
+                        <div class="mb-3">
+                          <span class="small" style="color: #94A3B8;">Status:</span>
+                          <div>
+                            {% if item.status == 'Pending' %}
+                              <span class="badge-status-pill status-pending">Pending</span>
+                            {% elif item.status == 'In Progress' %}
+                              <span class="badge-status-pill status-in-progress">In Progress</span>
+                            {% elif item.status == 'Resolved' %}
+                              <span class="badge-status-pill status-resolved">Resolved</span>
+                            {% elif item.status == 'Rejected' %}
+                              <span class="badge-status-pill status-rejected">Rejected</span>
+                            {% endif %}
+                          </div>
+                        </div>
+
+                        <div class="mb-3">
+                          <span class="small" style="color: #94A3B8;">Description:</span>
+                          <div class="p-3 rounded-3 mt-1" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC; white-space: pre-wrap;">{{ item.description }}</div>
+                        </div>
+
+                        <!-- Response Section -->
+                        <div class="mb-3">
+                          <span class="small fw-bold" style="color: #94A3B8;">Response:</span>
+                          {% set ns = namespace(response=None) %}
+                          {% if item.history %}
+                            {% for hist in item.history %}
+                              {% if hist.remarks and hist.remarks.strip() and hist.remarks != 'Status updated by administrator.' %}
+                                {% set ns.response = hist.remarks %}
+                              {% endif %}
+                            {% endfor %}
+                          {% endif %}
+
+                          {% if ns.response %}
+                            <div class="p-3 rounded-3 mt-1" style="background-color: #111827; border: 1px solid #34D399; color: #F8FAFC; white-space: pre-wrap;"><strong style="color: #34D399;">Admin Response:</strong><br>{{ ns.response }}</div>
+                          {% else %}
+                            <div class="p-3 rounded-3 mt-1" style="background-color: #111827; border: 1px solid #263449; color: #94A3B8;">No response yet.</div>
+                          {% endif %}
+                        </div>
+
+                        {% if item.attachment %}
+                          <div class="mb-3">
+                            <span class="small" style="color: #94A3B8;">Attachment:</span>
+                            <div><a href="{{ url_for('static', filename='uploads/' + item.attachment) }}" target="_blank" class="fw-semibold" style="color: #93C5FD;"><i class="bi bi-paperclip"></i> Download Attachment</a></div>
+                          </div>
+                        {% endif %}
+                      </div>
+                      <div class="modal-footer" style="border-top: 1px solid #263449;">
+                        <button type="button" class="btn btn-secondary rounded-3" data-bs-dismiss="modal">Close</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-center py-5 mb-0" style="color: #94A3B8;">No complaints submitted yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const dashCompanyIssues = {
+    "LearnSphere": [
+      "Login & Account Issue",
+      "Course Access Issue",
+      "Quiz & Assignment Issue",
+      "Certificate Issue",
+      "Technical Issue"
+    ],
+    "Maison Fleur": [
+      "Order Issue",
+      "Delivery Delay",
+      "Damaged/Wilted Flowers",
+      "Payment Issue",
+      "Refund/Replacement Request"
+    ]
+  };
+
+  function updateDashIssues() {
+    const compSelect = document.getElementById('dash_company');
+    const issueSelect = document.getElementById('dash_issue');
+    const comp = compSelect.value;
+
+    issueSelect.innerHTML = '';
+    const list = dashCompanyIssues[comp] || [];
+    list.forEach(item => {
+      const opt = document.createElement('option');
+      opt.value = item;
+      opt.textContent = item;
+      issueSelect.appendChild(opt);
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    updateDashIssues();
+  });
+</script>
+{% endblock %}

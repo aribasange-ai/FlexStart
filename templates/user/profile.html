@@ -1,0 +1,93 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}My Profile - ServiceHub CRM{% endblock %}
+{% block page_heading %}Profile & Avatar Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm rounded-4 p-4 p-md-5" style="background-color: #172033; border: 1px solid #263449;">
+      
+      <!-- Profile Header & Avatar Selection -->
+      <div class="text-center mb-4 pb-4" style="border-bottom: 1px solid #263449;">
+        <div class="position-relative d-inline-block mb-3">
+          {% if user.profile_image %}
+            <img src="{{ url_for('static', filename='uploads/' + user.profile_image) }}" id="avatar-preview" class="rounded-circle shadow-sm" style="width: 110px; height: 110px; object-fit: cover; border: 3px solid #93C5FD;" alt="Profile Picture">
+          {% else %}
+            <div id="avatar-preview" class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold fs-1 shadow-sm" style="width: 110px; height: 110px; background-color: #111827; color: #93C5FD; border: 3px solid #93C5FD;">
+              {{ user.name[0] | upper }}
+            </div>
+          {% endif %}
+        </div>
+        <h4 class="fw-bold mb-1" style="color: #F8FAFC;">{{ user.name }}</h4>
+        <p class="small mb-0" style="color: #94A3B8;">{{ user.email }} • Registered Customer Account</p>
+      </div>
+
+      <form action="{{ url_for('user_profile') }}" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        
+        <!-- Profile Picture Upload -->
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h5 class="fw-bold mb-0" style="color: #F8FAFC;"><i class="bi bi-camera-fill me-2" style="color: #93C5FD;"></i>Profile Picture</h5>
+          {% if user.profile_image %}
+            <button type="submit" name="action" value="remove_photo" class="btn btn-outline-danger btn-sm rounded-3 px-3 py-1">
+              <i class="bi bi-trash-fill me-1"></i> Remove Photo
+            </button>
+          {% endif %}
+        </div>
+        <div class="mb-4">
+          <label for="profile_image" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Upload New Profile Picture (PNG, JPG, WEBP)</label>
+          <input type="file" name="profile_image" id="profile_image" class="form-control rounded-3 py-2 small" accept="image/*" onchange="previewProfileImage(this)" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+          <div class="form-text small" style="color: #94A3B8;">Max file size 5MB. Only JPG, JPEG, PNG, and WEBP image files allowed.</div>
+        </div>
+
+        <h5 class="fw-bold mb-3 pt-3" style="color: #F8FAFC; border-top: 1px solid #263449;">Account Information</h5>
+        
+        <div class="mb-3">
+          <label for="name" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Full Name</label>
+          <input type="text" name="name" id="name" class="form-control rounded-3 py-2" value="{{ user.name }}" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold small mb-1" style="color: #94A3B8;">Email Address</label>
+          <input type="email" class="form-control rounded-3 py-2" value="{{ user.email }}" disabled style="background-color: #0B1220; border: 1px solid #263449; color: #94A3B8;">
+        </div>
+
+        <div class="mb-4">
+          <label for="phone" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Phone Number</label>
+          <input type="tel" name="phone" id="phone" class="form-control rounded-3 py-2" value="{{ user.phone }}" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+          <button type="submit" class="btn rounded-3 px-4 py-2 d-flex align-items-center gap-2 fw-semibold" style="background-color: #93C5FD; color: #0B1220; border: none;">
+            <i class="bi bi-check-circle-fill"></i> Save Profile & Picture
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function previewProfileImage(input) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const preview = document.getElementById('avatar-preview');
+        if (preview.tagName.toLowerCase() === 'img') {
+          preview.src = e.target.result;
+        } else {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.id = 'avatar-preview';
+          img.className = 'rounded-circle border border-3 border-primary shadow-sm';
+          img.style.width = '110px';
+          img.style.height = '110px';
+          img.style.objectFit = 'cover';
+          preview.parentNode.replaceChild(img, preview);
+        }
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+{% endblock %}

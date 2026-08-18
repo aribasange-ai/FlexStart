@@ -1,0 +1,121 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Submit Complaint - ServiceHub CRM{% endblock %}
+{% block page_heading %}Submit a New Complaint{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-9 col-xl-8">
+    <div class="card shadow-sm rounded-4 p-4 p-md-5" style="background-color: #172033; border: 1px solid #263449;">
+      <div class="mb-4">
+        <h4 class="fw-bold mb-1" style="color: #F8FAFC;">Raise a Support Complaint Ticket</h4>
+        <p class="small" style="color: #94A3B8;">Select your company platform and issue details so our support team can assist you.</p>
+      </div>
+
+      <form action="{{ url_for('user_submit_complaint') }}" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        
+        <div class="row g-3 mb-3">
+          <!-- Select Company -->
+          <div class="col-md-6">
+            <label for="company" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Select Service / Platform <span class="text-danger">*</span></label>
+            <select name="company" id="company" class="form-select rounded-3 py-2 fw-semibold" onchange="updateIssuesList()" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+              <option value="LearnSphere">LearnSphere (Online Learning)</option>
+              <option value="Maison Fleur">Maison Fleur (Flower Shop)</option>
+            </select>
+          </div>
+
+          <!-- Select Issue -->
+          <div class="col-md-6">
+            <label for="complaint_category" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Select Issue <span class="text-danger">*</span></label>
+            <select name="complaint_category" id="complaint_category" class="form-select rounded-3 py-2" required style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Priority Level -->
+        <div class="mb-3">
+          <label for="priority" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Priority Level</label>
+          <select name="priority" id="priority" class="form-select rounded-3 py-2" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <!-- Subject -->
+        <div class="mb-3">
+          <label for="subject" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Subject / Issue Summary <span class="text-danger">*</span></label>
+          <input type="text" name="subject" id="subject" class="form-control rounded-3 py-2" placeholder="e.g. Unable to access enrolled course" required minlength="5" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;">
+          <div class="invalid-feedback small">Please provide a brief subject summary (at least 5 characters).</div>
+        </div>
+
+        <!-- Detailed Description -->
+        <div class="mb-4">
+          <label for="description" class="form-label fw-semibold small mb-1" style="color: #F8FAFC;">Detailed Description <span class="text-danger">*</span></label>
+          <textarea name="description" id="description" rows="5" class="form-control rounded-3" placeholder="Describe the problem, order number, course details, date of occurrence, or error message..." required minlength="10" style="background-color: #111827; border: 1px solid #263449; color: #F8FAFC;"></textarea>
+          <div class="invalid-feedback small">Please enter detailed description of the issue.</div>
+        </div>
+
+
+
+        <!-- Submit Button -->
+        <div class="d-flex align-items-center justify-content-end gap-2">
+          <a href="{{ url_for('user_dashboard') }}" class="btn rounded-3 px-4" style="background-color: #111827; border: 1px solid #263449; color: #94A3B8;">Cancel</a>
+          <button type="submit" class="btn rounded-3 px-4 d-flex align-items-center gap-2 fw-semibold" style="background-color: #93C5FD; color: #0B1220; border: none;">
+            <i class="bi bi-send-fill"></i> Submit Complaint
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  const companyIssues = {
+    "LearnSphere": [
+      "Login & Account Issue",
+      "Course Access Issue",
+      "Quiz & Assignment Issue",
+      "Certificate Issue",
+      "Technical Issue"
+    ],
+    "Maison Fleur": [
+      "Order Issue",
+      "Delivery Delay",
+      "Damaged/Wilted Flowers",
+      "Payment Issue",
+      "Refund/Replacement Request"
+    ]
+  };
+
+  function updateIssuesList(targetIssue = null) {
+    const companySelect = document.getElementById('company');
+    const issueSelect = document.getElementById('complaint_category');
+    const selectedCompany = companySelect.value;
+
+    issueSelect.innerHTML = '';
+    const issues = companyIssues[selectedCompany] || [];
+    issues.forEach(issue => {
+      const opt = document.createElement('option');
+      opt.value = issue;
+      opt.textContent = issue;
+      if (targetIssue && targetIssue === issue) {
+        opt.selected = true;
+      }
+      issueSelect.appendChild(opt);
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramCompany = urlParams.get('company');
+    const paramIssue = urlParams.get('issue');
+
+    if (paramCompany && companyIssues[paramCompany]) {
+      document.getElementById('company').value = paramCompany;
+    }
+    updateIssuesList(paramIssue);
+  });
+</script>
+{% endblock %}
